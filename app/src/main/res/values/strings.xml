@@ -1,3 +1,15 @@
 <resources>
-    <string name="app_name">Deadline</string>
+  <string name="app_name">Deadline</string>
+  <string name="nav_home">Accueil</string>
+  <string name="nav_items">Mes éléments</string>
+  <string name="nav_settings">Paramètres</string>
+  <string name="screen_login">Connexion</string>
+  <string name="screen_register">Inscription</string>
+  <string name="screen_dashboard">Tableau de bord</string>
+  <string name="screen_item_list">Liste des éléments</string>
+  <string name="screen_item_form">Ajouter / modifier un élément</string>
+  <string name="screen_item_detail">Détail de l\'élément</string>
+  <string name="screen_type_picker">Choix du type de document</string>
+  <string name="screen_guide">Fiche de renouvellement</string>
+  <string name="screen_settings">Paramètres</string>
 </resources>
