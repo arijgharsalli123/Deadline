@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.room)
 }
 
 android {
@@ -34,7 +35,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 }
-
+room {
+    schemaDirectory("$projectDir/schemas")
+}
 dependencies {
     implementation(libs.appcompat)
     implementation(libs.material)
@@ -43,4 +46,24 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+    // Room (Java : annotationProcessor)
+implementation(libs.room.runtime)
+annotationProcessor(libs.room.compiler)
+testImplementation(libs.room.testing)
+androidTestImplementation(libs.room.testing)
+
+// MVVM
+implementation(libs.lifecycle.viewmodel)
+implementation(libs.lifecycle.livedata)
+
+// Navigation
+implementation(libs.navigation.fragment)
+implementation(libs.navigation.ui)
+
+// WorkManager
+implementation(libs.work.runtime)
+
+// Firebase
+implementation(platform(libs.firebase.bom))
+implementation(libs.firebase.auth)
 }
