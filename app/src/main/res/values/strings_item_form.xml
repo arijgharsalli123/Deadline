@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="item_form_type_document">Document</string>
+    <string name="item_form_type_subscription">Abonnement</string>
+    <string name="item_form_hint_name">Nom (1 à 100 caractères)</string>
+    <string name="item_form_hint_category">Catégorie</string>
+    <string name="item_form_hint_date">Date d\'expiration</string>
+    <string name="item_form_hint_reminder">Rappel avant l\'échéance</string>
+    <string name="item_form_hint_notes">Notes (500 caractères maximum)</string>
+    <string name="item_form_notes_helper">Ne saisissez pas de numéro complet de document ou de carte : le nom et la date suffisent.</string>
+    <string name="item_form_saved">Élément enregistré</string>
+    <string name="item_form_warning_today">Échéance aujourd\'hui</string>
+    <string name="item_form_error_name_required">Le nom est obligatoire.</string>
+    <string name="item_form_error_name_long">Le nom ne doit pas dépasser 100 caractères.</string>
+    <string name="item_form_error_category">Choisissez une catégorie de la liste.</string>
+    <string name="item_form_error_date_required">La date d\'expiration est obligatoire.</string>
+    <string name="item_form_error_date_invalid">Cette date n\'existe pas.</string>
+    <string name="item_form_error_reminder">Choisissez un délai de rappel de la liste.</string>
+    <string name="item_form_error_notes_long">Les notes ne doivent pas dépasser 500 caractères.</string>
+    <string name="item_form_error_type">Choisissez Document ou Abonnement.</string>
+    <string name="item_form_error_save">L\'enregistrement a échoué. Rien n\'a été sauvegardé.</string>
+    <plurals name="item_form_reminder_days">
+        <item quantity="one">%d jour</item>
+        <item quantity="other">%d jours</item>
+    </plurals>
+</resources>
