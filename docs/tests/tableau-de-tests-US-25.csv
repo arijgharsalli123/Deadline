@@ -46,3 +46,5 @@ Cas particulier;20;Document absent du catalogue;Choisir « Autre » et saisir le
 Cas particulier;21;Délai de démarrage déjà dépassé à la création;"Pas de rappel de démarrage ; élément dans « À démarrer maintenant »";;A tester;;;
 Cas particulier;22;Fiche non vérifiée depuis plus de 12 mois;Avertissement renforcé (RM-15);;A tester;;;
 Cas particulier;23;Date modifiée après « démarche entamée »;« Démarche entamée » remis à zéro, rappels recalculés;;A tester;;;
+Cas particulier;24;Changement de langue en cours d'utilisation;Écran rechargé, rappels recréés dans la nouvelle langue;;A tester;;;
+Cas particulier;25;Nom saisi en arabe ou mélangé au français;Affichage correct dans le sens de lecture;;A tester;;;
