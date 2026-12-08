@@ -1,50 +1,50 @@
-﻿Type;N°;Critère / situation;Stories ou comportement attendu;Vérifie;Résultat;Date;Version;Remarque
-Critère Done;1;Créer un compte et se connecter;US-05, US-06;Arij;A tester;;;
-Critère Done;2;Erreurs d'authentification gérées;US-05, US-06, US-23;Arij;A tester;;;
-Critère Done;3;Déconnexion : écrans privés inaccessibles;US-06, US-10;Arij;A tester;;;
-Critère Done;4;Ajouter, consulter, modifier, supprimer un élément;US-07, US-08, US-09;Malek / Arij;A tester;;;
-Critère Done;5;Champs obligatoires et dates validés;US-07;Malek;A tester;;;
-Critère Done;6;Données disponibles après fermeture et réouverture;US-01, US-08;Arij;A tester;;;
-Critère Done;7;Jours restants corrects;US-11;Malek;A tester;;;
-Critère Done;8;À venir, expirés et « aujourd'hui » distingués;US-11;Malek;A tester;;;
-Critère Done;9;Tableau de bord actualisé après chaque modification;US-12;Malek;A tester;;;
-Critère Done;10;Rappels programmés selon les délais choisis;US-14;Arij;A tester;;;
-Critère Done;11;Modification de date met à jour les rappels;US-14, US-09;Arij / Malek;A tester;;;
-Critère Done;12;Permission refusée expliquée;US-21;Arij;A tester;;;
-Critère Done;13;Erreurs de stockage et de connexion gérées;US-05, US-07, US-08, US-25;Arij / Malek;A tester;;;
-Critère Done;14;Données non mélangées entre utilisateurs;US-10;Arij;A tester;;;
-Critère Done;15;Principaux cas particuliers de la section 14 testés;US-25;Malek;A tester;;;
-Critère Done;16;S'exécute sur émulateur ou appareil cible;US-25, US-26;Malek / Arij;A tester;;;
-Critère Done;17;Écrans lisibles, navigation fonctionnelle;US-02, US-25;Malek;A tester;;;
-Critère Done;18;Code organisé, projet présentable à la démonstration;US-26;Arij;A tester;;;
-Critère Done;19;Catalogue : types tunisiens prévus et « Autre »;US-04, US-13;Malek;A tester;;;
-Critère Done;20;Rappel « moment de démarrer » reçu à la bonne date;US-15;Arij;A tester;;;
-Critère Done;21;Six fiches : source, date de vérification, « informations indicatives »;US-27, US-16;Arij / Malek;A tester;;;
-Critère Done;22;"Checklist cochable ; « démarche entamée » arrête les relances";US-17;Malek;A tester;;;
-Critère Done;23;Arabe de droite à gauche (si US-18 livrée);US-18;Malek;A tester;;;
-Critère Done;24;Aucun texte écrit en dur dans le code;Toutes, contrôle en US-25;Les deux;A tester;;;
-Cas particulier;1;Aucun document enregistré;État vide, message, bouton « Ajouter »;;A tester;;;
-Cas particulier;2;Champ obligatoire vide;Enregistrement refusé, champs indiqués;;A tester;;;
-Cas particulier;3;Date invalide;Message d'erreur, correction demandée;;A tester;;;
-Cas particulier;4;Date déjà dépassée;Autorisé, élément marqué expiré;;A tester;;;
-Cas particulier;5;Date d'expiration aujourd'hui;Avertissement « échéance aujourd'hui »;;A tester;;;
-Cas particulier;6;Document en double;Avertissement sans blocage (F-15, pas de story : à tester seulement si implémenté);;A tester;;;
-Cas particulier;7;Erreur SQLite;Message adapté, aucun faux succès;;A tester;;;
-Cas particulier;8;Absence d'Internet;Données locales accessibles;;A tester;;;
-Cas particulier;9;Échec Firebase;Erreur compréhensible, nouvelle tentative possible;;A tester;;;
-Cas particulier;10;Mot de passe oublié ou incorrect;Message clair, accès à la réinitialisation;;A tester;;;
-Cas particulier;11;Notification refusée;Information et explication d'activation;;A tester;;;
-Cas particulier;12;Notification manquée;Statuts recalculés à l'ouverture;;A tester;;;
-Cas particulier;13;Redémarrage du téléphone;Rappels reprogrammés;;A tester;;;
-Cas particulier;14;Modification d'une date;Rappels reprogrammés;;A tester;;;
-Cas particulier;15;Suppression d'un élément;Confirmation, rappels annulés;;A tester;;;
-Cas particulier;16;Déconnexion;Session fermée, accès bloqué;;A tester;;;
-Cas particulier;17;Changement de compte;Aucune donnée de l'autre utilisateur;;A tester;;;
-Cas particulier;18;Changement de fuseau horaire;Pas de décalage d'un jour;;A tester;;;
-Cas particulier;19;Changement de date du téléphone;Statuts recalculés à l'ouverture;;A tester;;;
-Cas particulier;20;Document absent du catalogue;Choisir « Autre » et saisir les champs;;A tester;;;
-Cas particulier;21;Délai de démarrage déjà dépassé à la création;"Pas de rappel de démarrage ; élément dans « À démarrer maintenant »";;A tester;;;
-Cas particulier;22;Fiche non vérifiée depuis plus de 12 mois;Avertissement renforcé (RM-15);;A tester;;;
-Cas particulier;23;Date modifiée après « démarche entamée »;« Démarche entamée » remis à zéro, rappels recalculés;;A tester;;;
-Cas particulier;24;Changement de langue en cours d'utilisation;Écran rechargé, rappels recréés dans la nouvelle langue;;A tester;;;
-Cas particulier;25;Nom saisi en arabe ou mélangé au français;Affichage correct dans le sens de lecture;;A tester;;;
+﻿Type;N°;Critère / situation;Stories ou comportement attendu;Vérifie;Résultat;Test automatique;Date;Version;Remarque
+Critère Done;1;Créer un compte et se connecter;US-05, US-06;Arij;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Non codé : LoginFragment et RegisterFragment sont des coquilles vides (US-05 d'Arij).
+Critère Done;2;Erreurs d'authentification gérées;US-05, US-06, US-23;Arij;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Non codé (US-05, US-06, US-23 d'Arij).
+Critère Done;3;Déconnexion : écrans privés inaccessibles;US-06, US-10;Arij;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Non codé (US-06 déconnexion, US-10).
+Critère Done;4;Ajouter, consulter, modifier, supprimer un élément;US-07, US-08, US-09;Malek / Arij;Réussi;Us25LogicTest.c04;2026-12-08;main 71226d2 + tests US-25;Ajout, lecture, modification, suppression vérifiés via Repository et Room (en mémoire). Les clics à l'écran ne sont pas testés.
+Critère Done;5;Champs obligatoires et dates validés;US-07;Malek;Réussi;Us25LogicTest.c05, c05 + ItemValidatorTest;2026-12-08;main 71226d2 + tests US-25;Nom vide, 100 et 101 caractères, date invalide, 29 février.
+Critère Done;6;Données disponibles après fermeture et réouverture;US-01, US-08;Arij;Réussi;Us25LogicTest.c06;2026-12-08;main 71226d2 + tests US-25;Base fermée puis rouverte : la donnée est là. Un vrai redémarrage du téléphone n'est pas testé.
+Critère Done;7;Jours restants corrects;US-11;Malek;Réussi;Us25LogicTest.c07 + DefaultExpirationCalculatorTest;2026-12-08;main 71226d2 + tests US-25;-5, -1, 0, 1, 7, 30, 31, 365 jours, année bissextile, fin de février, fin d'année.
+Critère Done;8;À venir, expirés et « aujourd'hui » distingués;US-11;Malek;Réussi;Us25LogicTest.c08;2026-12-08;main 71226d2 + tests US-25;Expiré, Aujourd'hui, Bientôt (1 à 30 jours), Actif (31 et plus).
+Critère Done;9;Tableau de bord actualisé après chaque modification;US-12;Malek;Réussi;Us25LogicTest.c09;2026-12-08;main 71226d2 + tests US-25;Ajout, passage en expiré, suppression : le DashboardViewModel se met à jour à chaque étape. Affichage à l'écran vérifié par captures, pas par ce test.
+Critère Done;10;Rappels programmés selon les délais choisis;US-14;Arij;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Non codé : ReminderPlanner est un NoOp (US-14 d'Arij).
+Critère Done;11;Modification de date met à jour les rappels;US-14, US-09;Arij / Malek;Partiel;Us25LogicTest.k14;2026-12-08;main 71226d2 + tests US-25;Seul l'appel à ReminderPlanner.schedule après modification est vérifié. L'effet réel dépend de US-14 (non codé).
+Critère Done;12;Permission refusée expliquée;US-21;Arij;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Non codé (US-21 d'Arij).
+Critère Done;13;Erreurs de stockage et de connexion gérées;US-05, US-07, US-08, US-25;Arij / Malek;Partiel;Us25LogicTest.c13_k07;2026-12-08;main 71226d2 + tests US-25;Erreur de stockage gérée dans le formulaire (STORAGE_ERROR, rien d'enregistré, aucun rappel). Erreurs de connexion : non codé (Arij).
+Critère Done;14;Données non mélangées entre utilisateurs;US-10;Arij;Réussi;Us25LogicTest.c14_k17;2026-12-08;main 71226d2 + tests US-25;Deux utilisateurs : lecture, modification et suppression croisées refusées. Le vrai identifiant Firebase n'existe pas encore : identifiants de test.
+Critère Done;15;Principaux cas particuliers de la section 14 testés;US-25;Malek;Partiel;voir cas 1 à 25;2026-12-08;main 71226d2 + tests US-25;Cas testés sans téléphone : 1, 2, 3, 4, 5, 7, 12, 17, 18, 19, 20, 22, 23. Partiels : 14, 15, 21, 24, 25. Non testables : 6, 8, 9, 10, 11, 13, 16.
+Critère Done;16;S'exécute sur émulateur ou appareil cible;US-25, US-26;Malek / Arij;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Pas d'émulateur ni de téléphone. La compilation (assembleDebug) et les tests Robolectric réussissent, ce n'est pas une exécution sur appareil.
+Critère Done;17;Écrans lisibles, navigation fonctionnelle;US-02, US-25;Malek;Partiel;Us25UiTest + captures;2026-12-08;main 71226d2 + tests US-25;Les écrans de Malek s'affichent (rendu réel, captures 01 à 19). La navigation entre écrans par clic n'est pas testée.
+Critère Done;18;Code organisé, projet présentable à la démonstration;US-26;Arij;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Dépend d'Arij (US-26) et d'une démonstration. Compilation et tests passent.
+Critère Done;19;Catalogue : types tunisiens prévus et « Autre »;US-04, US-13;Malek;Réussi;Us25LogicTest.c19;2026-12-08;main 71226d2 + tests US-25;Le catalogue lu contient au moins 6 types, aucune entrée ignorée. « Autre » : voir cas 20.
+Critère Done;20;Rappel « moment de démarrer » reçu à la bonne date;US-15;Arij;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Non codé : rappel de démarrage (US-15 d'Arij).
+Critère Done;21;Six fiches : source, date de vérification, « informations indicatives »;US-27, US-16;Arij / Malek;Échec;Us25StaticChecksTest.c21 (lancé avec US25_GAPS=1);2026-12-08;main 71226d2 + tests US-25;1 fiche complète sur 6 dans documents_tn.json (US-27 d'Arij non terminée). L'affichage d'une fiche (US-16) fonctionne.
+Critère Done;22;"Checklist cochable ; « démarche entamée » arrête les relances";US-17;Malek;Partiel;Us25LogicTest.c22;2026-12-08;main 71226d2 + tests US-25;Étapes cochables enregistrées dans Room, « démarche entamée » enregistré et onRenewalStarted appelé. L'arrêt réel des relances dépend de US-14 et US-15 (non codés).
+Critère Done;23;Arabe de droite à gauche (si US-18 livrée);US-18;Malek;Réussi;Us25StaticChecksTest.c23 (x2);2026-12-08;main 71226d2 + tests US-25;"Chaque texte a sa traduction arabe, aucun left/right, supportsRtl vrai ; rendu arabe de droite à gauche en captures 14 à 18. Relecture de la traduction et appareil réel : non faits."
+Critère Done;24;Aucun texte écrit en dur dans le code;Toutes, contrôle en US-25;Les deux;Réussi;Us25StaticChecksTest.c24;2026-12-08;main 71226d2 + tests US-25;Aucun texte en dur dans les layouts ni dans les appels setText, setTitle, setMessage, setError, setHint, Toast.
+Cas particulier;1;Aucun document enregistré;État vide, message, bouton « Ajouter »;;Réussi;Us25UiTest.k01;2026-12-08;main 71226d2 + tests US-25;Etat vide affiché avec le bouton Ajouter (tableau de bord).
+Cas particulier;2;Champ obligatoire vide;Enregistrement refusé, champs indiqués;;Réussi;Us25LogicTest.k02 + Us25UiTest.k02;2026-12-08;main 71226d2 + tests US-25;Enregistrement refusé, message sous le champ nom.
+Cas particulier;3;Date invalide;Message d'erreur, correction demandée;;Réussi;Us25LogicTest.k03;2026-12-08;main 71226d2 + tests US-25;"2027-02-29, texte libre refusés ; 2028-02-29 accepté."
+Cas particulier;4;Date déjà dépassée;Autorisé, élément marqué expiré;;Réussi;Us25LogicTest.k04;2026-12-08;main 71226d2 + tests US-25;Date passée acceptée, statut Expiré.
+Cas particulier;5;Date d'expiration aujourd'hui;Avertissement « échéance aujourd'hui »;;Réussi;Us25LogicTest.k05;2026-12-08;main 71226d2 + tests US-25;Avertissement EXPIRES_TODAY produit par la validation. Son affichage à l'écran n'est pas vérifié.
+Cas particulier;6;Document en double;Avertissement sans blocage (F-15, pas de story : à tester seulement si implémenté);;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Non implémenté (F-15 n'a pas de story, aucun code de détection de doublon).
+Cas particulier;7;Erreur SQLite;Message adapté, aucun faux succès;;Réussi;Us25LogicTest.c13_k07;2026-12-08;main 71226d2 + tests US-25;DAO en panne simulée : message d'erreur de stockage, rien n'est enregistré, aucun faux succès.
+Cas particulier;8;Absence d'Internet;Données locales accessibles;;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Mode avion non testable sans téléphone. Les écrans de Malek lisent Room, mais cela n'a pas été vérifié hors connexion.
+Cas particulier;9;Échec Firebase;Erreur compréhensible, nouvelle tentative possible;;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Non codé (US-05, Firebase).
+Cas particulier;10;Mot de passe oublié ou incorrect;Message clair, accès à la réinitialisation;;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Non codé (US-05, US-06, US-23).
+Cas particulier;11;Notification refusée;Information et explication d'activation;;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Non codé (US-21).
+Cas particulier;12;Notification manquée;Statuts recalculés à l'ouverture;;Réussi;Us25LogicTest.k12_k19;2026-12-08;main 71226d2 + tests US-25;"Les statuts sont recalculés avec la date du jour ; les deux écrans appellent refresh() dans onStart. Le rattrapage des rappels manqués est à Arij (US-21)."
+Cas particulier;13;Redémarrage du téléphone;Rappels reprogrammés;;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Non codé (US-21).
+Cas particulier;14;Modification d'une date;Rappels reprogrammés;;Partiel;Us25LogicTest.k14;2026-12-08;main 71226d2 + tests US-25;schedule est appelé avec la nouvelle date. Le vrai reprogrammage dépend de US-14.
+Cas particulier;15;Suppression d'un élément;Confirmation, rappels annulés;;Partiel;Us25UiTest.k15 + Us25LogicTest.k15;2026-12-08;main 71226d2 + tests US-25;"Boîte de confirmation affichée et élément encore là avant confirmation ; après confirmation : élément supprimé et cancel appelé. L'annulation réelle des rappels dépend de US-14."
+Cas particulier;16;Déconnexion;Session fermée, accès bloqué;;Non testable sans téléphone;;2026-12-08;main 71226d2 + tests US-25;Non codé (US-06).
+Cas particulier;17;Changement de compte;Aucune donnée de l'autre utilisateur;;Réussi;Us25LogicTest.c14_k17;2026-12-08;main 71226d2 + tests US-25;Aucune donnée de l'autre utilisateur (identifiants de test, pas de vrai changement de compte Firebase).
+Cas particulier;18;Changement de fuseau horaire;Pas de décalage d'un jour;;Réussi;Us25LogicTest.k18;2026-12-08;main 71226d2 + tests US-25;UTC, Tunis, Kiritimati, Pago Pago, Los Angeles : la date enregistrée et les jours restants ne bougent pas (LocalDate sans fuseau).
+Cas particulier;19;Changement de date du téléphone;Statuts recalculés à l'ouverture;;Réussi;Us25LogicTest.k12_k19;2026-12-08;main 71226d2 + tests US-25;Même date d'élément, autre date du jour : statuts recalculés. Un vrai changement de l'horloge du téléphone n'est pas testé.
+Cas particulier;20;Document absent du catalogue;Choisir « Autre » et saisir les champs;;Réussi;Us25LogicTest.k20;2026-12-08;main 71226d2 + tests US-25;Choix « Autre » : élément enregistré sans type de catalogue ni délai de démarrage. Le clic sur « Autre » à l'écran n'est pas testé.
+Cas particulier;21;Délai de démarrage déjà dépassé à la création;"Pas de rappel de démarrage ; élément dans « À démarrer maintenant »";;Partiel;Us25LogicTest.k21;2026-12-08;main 71226d2 + tests US-25;L'élément apparaît dans « À démarrer maintenant » et disparaît une fois la démarche entamée. L'absence de rappel de démarrage est à Arij (US-15).
+Cas particulier;22;Fiche non vérifiée depuis plus de 12 mois;Avertissement renforcé (RM-15);;Réussi;Us25LogicTest.k22;2026-12-08;main 71226d2 + tests US-25;Moins de 12 mois, plus de 12 mois, pas de date : trois états distincts.
+Cas particulier;23;Date modifiée après « démarche entamée »;« Démarche entamée » remis à zéro, rappels recalculés;;Réussi;Us25LogicTest.k23;2026-12-08;main 71226d2 + tests US-25;Après changement de date, renewalStarted repasse à faux. Le recalcul des rappels dépend de US-14.
+Cas particulier;24;Changement de langue en cours d'utilisation;Écran rechargé, rappels recréés dans la nouvelle langue;;Partiel;Us25LogicTest.k24;2026-12-08;main 71226d2 + tests US-25;La langue est enregistrée (fr, ar) et rescheduleAll est appelé. Rechargement réel de l'écran non testé.
+Cas particulier;25;Nom saisi en arabe ou mélangé au français;Affichage correct dans le sens de lecture;;Partiel;Us25StaticChecksTest.c23_k25;2026-12-08;main 71226d2 + tests US-25;textDirection firstStrong présent sur les noms (liste, détail, formulaire). Rendu avec un vrai nom arabe ou mixte non vérifié.
