@@ -64,6 +64,19 @@ public class ItemDetailFragment extends Fragment {
             ((TextView) v.findViewById(R.id.detail_type)).setText("SUBSCRIPTION".equals(item.type)
                     ? R.string.item_form_type_subscription : R.string.item_form_type_document);
             ((TextView) v.findViewById(R.id.detail_category)).setText(com.deadline.app.ui.common.CategoryLabels.label(requireContext(), item.category));
+            java.time.LocalDate today = java.time.LocalDate.now();
+            com.deadline.app.domain.ExpirationCalculator calc = new com.deadline.app.domain.DefaultExpirationCalculator();
+            long left = calc.daysLeft(item.expirationDate, today);
+            TextView daysView = v.findViewById(R.id.detail_days_left);
+            if (left > 0) {
+                daysView.setText(getResources().getQuantityString(R.plurals.row_days_left, (int) left, (int) left));
+            } else if (left == 0) {
+                daysView.setText(R.string.row_due_today);
+            } else {
+                daysView.setText(getString(R.string.row_overdue, (int) -left));
+            }
+            com.deadline.app.ui.common.StatusBadge.bind(v.findViewById(R.id.detail_status_badge),
+                    calc.statusOf(item.expirationDate, today));
             ((TextView) v.findViewById(R.id.detail_date)).setText(item.expirationDate.toString());
             ((TextView) v.findViewById(R.id.detail_reminder)).setText(getResources()
                     .getQuantityString(R.plurals.item_form_reminder_days, item.reminderDays, item.reminderDays));
