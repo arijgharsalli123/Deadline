@@ -1,0 +1,62 @@
+package com.deadline.app.ui.items;
+
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
+
+import com.deadline.app.data.local.ExpirationItem;
+import com.deadline.app.data.repository.ItemRepository;
+import com.deadline.app.domain.ItemType;
+import com.deadline.app.domain.ItemValidator;
+import com.deadline.app.reminders.ReminderPlanner;
+
+import java.time.Instant;
+import java.time.LocalDate;
+
+/** US-07 : ajout d'un élément. Valide, enregistre via le Repository, puis appelle ReminderPlanner.schedule. */
+public class ItemFormViewModel extends ViewModel {
+
+    private final ItemRepository repository;
+    private final ReminderPlanner reminderPlanner;
+    private final MutableLiveData<SaveState> state = new MutableLiveData<>(SaveState.idle());
+
+    public ItemFormViewModel(ItemRepository repository, ReminderPlanner reminderPlanner) {
+        this.repository = repository;
+        this.reminderPlanner = reminderPlanner;
+    }
+
+    public LiveData<SaveState> state() { return state; }
+
+    /** dateText : AAAA-MM-JJ (le sélecteur de date fournit une date calendaire, RM-05). */
+    public void save(ItemType type, String name, String category, String dateText,
+                     int reminderDays, String notes) {
+        ItemValidator.Result v = ItemValidator.validate(
+                type, name, category, dateText, reminderDays, notes, LocalDate.now());
+        if (!v.isValid()) {
+            state.setValue(SaveState.fieldErrors(v));
+            return;
+        }
+        state.setValue(SaveState.loading());
+
+        ExpirationItem item = new ExpirationItem();   // id : UUID généré par l'entité
+        item.type = type.name();
+        item.title = name.trim();
+        item.category = category;
+        item.expirationDate = v.expirationDate();     // LocalDate, sans heure ni fuseau (RM-05)
+        item.notes = notes == null || notes.isEmpty() ? null : notes;
+        item.reminderDays = reminderDays;
+        String now = Instant.now().toString();        // ISO 8601
+        item.createdAt = now;
+        item.updatedAt = now;
+        // userId : rempli par ItemRepositoryImpl.insert (07.6), jamais par l'écran.
+
+        repository.insert(item, result -> {           // appelé sur un thread d'arrière-plan
+            if (!result.isSuccess()) {
+                state.postValue(SaveState.storageError()); // jamais présenté comme un succès
+                return;
+            }
+            reminderPlanner.schedule(result.getData());     // NoOp jusqu'à US-14
+            state.postValue(SaveState.success(v));
+        });
+    }
+}
