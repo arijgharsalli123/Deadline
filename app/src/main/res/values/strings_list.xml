@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_sort_asc">Date : la plus proche d\'abord</string>
+    <string name="list_sort_desc">Date : la plus lointaine d\'abord</string>
+    <string name="list_no_match">Aucun élément ne correspond à ces filtres.</string>
+    <string name="list_clear_filters">Effacer les filtres</string>
+</resources>

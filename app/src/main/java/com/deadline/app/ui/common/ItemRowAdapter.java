@@ -40,7 +40,7 @@ public class ItemRowAdapter extends ListAdapter<ItemUiModel, ItemRowAdapter.Hold
         ItemUiModel m = getItem(position);
         h.title.setText(m.title);
         // Date selon la langue de l'appareil (arabe compris) ; dates calendaires sans fuseau (RM-05).
-        h.subtitle.setText(h.itemView.getContext().getString(R.string.row_subtitle, m.category,
+        h.subtitle.setText(h.itemView.getContext().getString(R.string.row_subtitle, CategoryLabels.label(h.itemView.getContext(), m.category),
                 m.expirationDate.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))));
         if (m.daysLeft > 0) {
             h.days.setText(h.itemView.getResources().getQuantityString(R.plurals.row_days_left,

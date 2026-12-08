@@ -24,7 +24,7 @@
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="12dp" android:hint="@string/item_form_hint_name" app:counterEnabled="true" app:counterMaxLength="100">
             <com.google.android.material.textfield.TextInputEditText android:id="@+id/name_edit"
-                android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" />
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" android:textDirection="firstStrong" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout android:id="@+id/category_layout"
@@ -65,7 +65,7 @@
             app:helperText="@string/item_form_notes_helper" app:counterEnabled="true" app:counterMaxLength="500">
             <com.google.android.material.textfield.TextInputEditText android:id="@+id/notes_edit"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:inputType="textMultiLine" android:minLines="3" />
+                android:inputType="textMultiLine" android:minLines="3" android:textDirection="firstStrong" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton android:id="@+id/save_button" android:layout_width="match_parent"

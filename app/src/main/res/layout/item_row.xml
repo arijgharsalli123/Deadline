@@ -12,7 +12,7 @@
             android:orientation="horizontal" android:gravity="center_vertical">
             <TextView android:id="@+id/row_title" android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:textStyle="bold" android:textSize="16sp"
-                android:textDirection="locale" android:ellipsize="end" android:maxLines="2" />
+                android:textDirection="firstStrong" android:ellipsize="end" android:maxLines="2" />
             <TextView android:id="@+id/row_badge" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textStyle="bold" />
         </LinearLayout>

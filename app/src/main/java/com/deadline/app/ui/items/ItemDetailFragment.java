@@ -63,7 +63,7 @@ public class ItemDetailFragment extends Fragment {
             ((TextView) v.findViewById(R.id.detail_title)).setText(item.title);
             ((TextView) v.findViewById(R.id.detail_type)).setText("SUBSCRIPTION".equals(item.type)
                     ? R.string.item_form_type_subscription : R.string.item_form_type_document);
-            ((TextView) v.findViewById(R.id.detail_category)).setText(item.category);
+            ((TextView) v.findViewById(R.id.detail_category)).setText(com.deadline.app.ui.common.CategoryLabels.label(requireContext(), item.category));
             ((TextView) v.findViewById(R.id.detail_date)).setText(item.expirationDate.toString());
             ((TextView) v.findViewById(R.id.detail_reminder)).setText(getResources()
                     .getQuantityString(R.plurals.item_form_reminder_days, item.reminderDays, item.reminderDays));

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- US-18 : traduction de l'interface. A relire avec Arij (les fiches, US-27, sont traduites séparément). -->
+<resources>
+    <string name="app_name">Deadline</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_items">عناصري</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="screen_login">تسجيل الدخول</string>
+    <string name="screen_register">إنشاء حساب</string>
+    <string name="screen_dashboard">لوحة المتابعة</string>
+    <string name="screen_item_list">قائمة العناصر</string>
+    <string name="screen_item_form">إضافة / تعديل عنصر</string>
+    <string name="screen_item_detail">تفاصيل العنصر</string>
+    <string name="screen_type_picker">اختيار نوع الوثيقة</string>
+    <string name="screen_guide">ورقة التجديد</string>
+    <string name="screen_settings">الإعدادات</string>
+
+    <string name="status_expired">منتهية</string>
+    <string name="status_today">اليوم</string>
+    <string name="status_soon">قريبًا</string>
+    <string name="status_active">سارية</string>
+
+    <string name="action_add">إضافة</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_retry">إعادة المحاولة</string>
+
+    <string name="empty_items_message">لا يوجد أي عنصر محفوظ حاليًا.</string>
+    <string name="empty_items_button">أضف أول عنصر</string>
+    <string name="error_storage">حدث خطأ. يرجى المحاولة مرة أخرى.</string>
+    <string name="error_not_logged_in">أنت غير مسجَّل الدخول.</string>
+
+    <string name="auth_email">البريد الإلكتروني</string>
+    <string name="auth_password">كلمة المرور</string>
+    <string name="auth_password_confirm">تأكيد كلمة المرور</string>
+    <string name="auth_login_button">تسجيل الدخول</string>
+    <string name="auth_register_button">إنشاء حساب</string>
+    <string name="auth_forgot_password">هل نسيت كلمة المرور؟</string>
+    <string name="auth_logout">تسجيل الخروج</string>
+    <string name="auth_error_email_invalid">البريد الإلكتروني غير صالح.</string>
+    <string name="auth_error_password_weak">كلمة المرور ضعيفة جدًا (6 أحرف على الأقل).</string>
+    <string name="auth_error_password_mismatch">كلمتا المرور غير متطابقتين.</string>
+    <string name="auth_error_email_taken">هذا البريد الإلكتروني مستعمل بالفعل.</string>
+    <string name="auth_error_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة.</string>
+    <string name="auth_error_network">الشبكة غير متوفرة. تحقق من اتصالك.</string>
+
+    <string name="channel_reminders_name">تذكيرات الآجال</string>
+
+    <string name="checklist_progress">%1$d من %2$d خطوات منجزة</string>
+    <string name="checklist_started">بدأت الإجراءات</string>
+    <string name="checklist_started_done">تم تسجيل بدء الإجراءات: توقفت تذكيرات البدء. تبقى تذكيرات اليوم السابق ويوم الاستحقاق مفعّلة.</string>
+    <string name="checklist_started_toast">تم تسجيل بدء الإجراءات.</string>
+    <string name="checklist_error">تعذّر الحفظ. أعد المحاولة.</string>
+
+    <string name="dash_label_total">العناصر</string>
+    <string name="dash_label_soon">قريبًا</string>
+    <string name="dash_label_expired">منتهية</string>
+    <string name="dash_section_start_now">ابدأ الآن</string>
+    <string name="dash_section_upcoming">الآجال القادمة</string>
+    <string name="dash_section_expired">منتهية</string>
+
+    <string name="guide_open">عرض ورقة التجديد</string>
+    <string name="guide_open_link">فتح الموقع الرسمي</string>
+    <string name="guide_indicative">معلومات إرشادية: تحقق دائمًا لدى الإدارة.</string>
+    <string name="guide_verified">تم التحقق في %s</string>
+    <string name="guide_verified_none">تاريخ التحقق غير معروف</string>
+    <string name="guide_warn_not_verified">هذه الورقة لم يتم التحقق منها. لا تعتمد عليها دون مراجعة الموقع الرسمي.</string>
+    <string name="guide_warn_old">تم التحقق من هذه الورقة منذ أكثر من 12 شهرًا. قد تكون القواعد قد تغيّرت: راجع الموقع الرسمي.</string>
+    <string name="guide_section_docs">الوثائق المطلوبة</string>
+    <string name="guide_section_steps">الخطوات</string>
+    <string name="guide_section_where">أين تذهب</string>
+    <string name="guide_section_cost">التكلفة التقريبية</string>
+    <string name="guide_section_duration">المدة التقريبية</string>
+    <string name="guide_none_type">لا توجد ورقة بعد لهذا النوع من الوثائق. راجع موقع الإدارة المعنية.</string>
+    <string name="guide_none_other">لا توجد ورقة لهذا العنصر (النوع «أخرى»). اختر نوعًا من الدليل لعرض ورقة عند توفرها.</string>
+    <string name="guide_no_browser">لا يوجد متصفح لفتح الرابط.</string>
+
+    <string name="item_detail_label_expiration">تاريخ الانتهاء</string>
+    <string name="item_detail_label_reminder">التذكير</string>
+    <string name="item_detail_label_notes">ملاحظات</string>
+    <string name="item_detail_no_notes">لا توجد ملاحظات</string>
+    <string name="item_detail_delete_title">حذف هذا العنصر؟</string>
+    <string name="item_detail_delete_message">هذا الإجراء نهائي. ستُلغى تذكيرات هذا العنصر.</string>
+    <string name="item_detail_deleted">تم حذف العنصر</string>
+    <string name="item_detail_error_read">تعذّرت قراءة هذا العنصر.</string>
+    <string name="item_detail_error_delete">فشل الحذف. لم يتم حذف العنصر.</string>
+    <string name="item_form_updated">تم تعديل العنصر</string>
+
+    <string name="item_form_type_document">وثيقة</string>
+    <string name="item_form_type_subscription">اشتراك</string>
+    <string name="item_form_hint_name">الاسم (من 1 إلى 100 حرف)</string>
+    <string name="item_form_hint_category">الفئة</string>
+    <string name="item_form_hint_date">تاريخ الانتهاء</string>
+    <string name="item_form_hint_reminder">التذكير قبل الأجل</string>
+    <string name="item_form_hint_notes">ملاحظات (500 حرف كحد أقصى)</string>
+    <string name="item_form_notes_helper">لا تكتب رقم الوثيقة أو البطاقة كاملًا: يكفي الاسم والتاريخ.</string>
+    <string name="item_form_saved">تم حفظ العنصر</string>
+    <string name="item_form_warning_today">الأجل اليوم</string>
+    <string name="item_form_error_name_required">الاسم إلزامي.</string>
+    <string name="item_form_error_name_long">يجب ألا يتجاوز الاسم 100 حرف.</string>
+    <string name="item_form_error_category">اختر فئة من القائمة.</string>
+    <string name="item_form_error_date_required">تاريخ الانتهاء إلزامي.</string>
+    <string name="item_form_error_date_invalid">هذا التاريخ غير موجود.</string>
+    <string name="item_form_error_reminder">اختر مدة تذكير من القائمة.</string>
+    <string name="item_form_error_notes_long">يجب ألا تتجاوز الملاحظات 500 حرف.</string>
+    <string name="item_form_error_type">اختر وثيقة أو اشتراكًا.</string>
+    <string name="item_form_error_save">فشل الحفظ. لم يتم حفظ أي شيء.</string>
+    <plurals name="item_form_reminder_days">
+        <item quantity="zero">%d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+
+    <string name="list_sort_asc">التاريخ: الأقرب أولًا</string>
+    <string name="list_sort_desc">التاريخ: الأبعد أولًا</string>
+    <string name="list_no_match">لا يوجد عنصر يطابق هذه المرشحات.</string>
+    <string name="list_clear_filters">مسح المرشحات</string>
+
+    <string name="picker_search_hint">البحث عن نوع</string>
+    <string name="picker_other">أخرى (إدخال حر)</string>
+    <string name="picker_no_result">لا يوجد نوع مطابق. استعمل «أخرى».</string>
+    <string name="picker_error_catalog">تعذّرت قراءة الدليل. استعمل «أخرى».</string>
+    <string name="item_form_pick_type">اختيار نوع تونسي</string>
+    <string name="item_form_hint_start_lead">البدء (أيام قبل الأجل)</string>
+    <string name="item_form_error_start_lead">أدخل عدد أيام بين 0 و365.</string>
+
+    <string name="row_subtitle">%1$s · %2$s</string>
+    <string name="row_due_today">الأجل اليوم</string>
+    <string name="row_overdue">منتهية منذ %d يوم</string>
+    <plurals name="row_days_left">
+        <item quantity="zero">%d يوم متبقٍ</item>
+        <item quantity="one">يوم واحد متبقٍ</item>
+        <item quantity="two">يومان متبقيان</item>
+        <item quantity="few">%d أيام متبقية</item>
+        <item quantity="many">%d يومًا متبقيًا</item>
+        <item quantity="other">%d يوم متبقٍ</item>
+    </plurals>
+
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_saved">تم تغيير اللغة</string>
+    <string name="settings_language_error">تعذّر حفظ اللغة. أعد المحاولة.</string>
+    <string name="category_identite">الهوية</string>
+    <string name="category_vehicule">السيارة</string>
+    <string name="category_assurance">التأمين</string>
+    <string name="category_sante">الصحة</string>
+    <string name="category_etudes">الدراسة</string>
+    <string name="category_travail">العمل والعقود</string>
+    <string name="category_abonnement">الاشتراكات</string>
+    <string name="category_autre">أخرى</string>
+</resources>
