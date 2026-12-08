@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.deadline.app.R;
+import com.deadline.app.data.local.ExpirationItem;
 import com.deadline.app.domain.Categories;
 import com.deadline.app.domain.ItemType;
 import com.deadline.app.domain.ItemValidator;
@@ -27,7 +28,7 @@ import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.Map;
 
-/** Formulaire d'ajout (US-07). Le mode modification (argument itemId) arrive avec US-09. */
+/** Formulaire d'ajout (US-07) et de modification (US-09, argument itemId présent). */
 public class ItemFormFragment extends Fragment {
 
     private ItemFormViewModel viewModel;
@@ -37,6 +38,9 @@ public class ItemFormFragment extends Fragment {
     private RadioGroup typeGroup;
     private MaterialButton saveButton;
     private String[] reminderLabels;
+    private String itemId;               // null = ajout, sinon modification
+    private ExpirationItem original;     // élément lu pour la modification
+    private boolean fillFields;          // remplir les champs une seule fois (pas après une rotation)
 
     public ItemFormFragment() {
         super(R.layout.fragment_item_form);
@@ -46,6 +50,9 @@ public class ItemFormFragment extends Fragment {
     public void onViewCreated(@NonNull View v, @Nullable Bundle savedInstanceState) {
         viewModel = new ViewModelProvider(this, new ItemViewModelFactory(requireContext()))
                 .get(ItemFormViewModel.class);
+
+        itemId = getArguments() == null ? null : getArguments().getString("itemId");
+        fillFields = savedInstanceState == null;
 
         typeGroup = v.findViewById(R.id.type_group);
         nameLayout = v.findViewById(R.id.name_layout);
@@ -90,11 +97,45 @@ public class ItemFormFragment extends Fragment {
             ItemType type = checked == R.id.type_document ? ItemType.DOCUMENT
                     : checked == R.id.type_subscription ? ItemType.SUBSCRIPTION : null;
             int idx = indexOfReminder(reminderDrop.getText().toString());
-            viewModel.save(type, text(nameEdit), categoryDrop.getText().toString(), text(dateEdit),
-                    idx >= 0 ? Categories.REMINDER_DAYS.get(idx) : -1, text(notesEdit));
+            int reminder = idx >= 0 ? Categories.REMINDER_DAYS.get(idx) : -1;
+            if (itemId == null) {
+                viewModel.save(type, text(nameEdit), categoryDrop.getText().toString(), text(dateEdit),
+                        reminder, text(notesEdit));
+            } else if (original == null) {
+                Toast.makeText(requireContext(), R.string.item_detail_error_read, Toast.LENGTH_LONG).show();
+            } else {
+                viewModel.saveEdit(original, type, text(nameEdit), categoryDrop.getText().toString(),
+                        text(dateEdit), reminder, text(notesEdit));
+            }
         });
 
         viewModel.state().observe(getViewLifecycleOwner(), this::render);
+
+        if (itemId != null) {
+            viewModel.observeItem(itemId).observe(getViewLifecycleOwner(), item -> {
+                if (item == null) {
+                    // Introuvable (ou autre compte) : message et retour, aucun faux succès.
+                    Toast.makeText(requireContext(), R.string.item_detail_error_read, Toast.LENGTH_LONG).show();
+                    NavHostFragment.findNavController(this).popBackStack();
+                    return;
+                }
+                original = item;
+                if (fillFields) {
+                    fillFields = false;
+                    fill(item);
+                }
+            });
+        }
+    }
+
+    private void fill(ExpirationItem item) {
+        typeGroup.check("SUBSCRIPTION".equals(item.type) ? R.id.type_subscription : R.id.type_document);
+        nameEdit.setText(item.title);
+        categoryDrop.setText(item.category, false);
+        dateEdit.setText(item.expirationDate.toString());
+        int i = Categories.REMINDER_DAYS.indexOf(item.reminderDays);
+        if (i >= 0) reminderDrop.setText(reminderLabels[i], false);
+        notesEdit.setText(item.notes);
     }
 
     private static String text(TextInputEditText e) {
@@ -122,7 +163,8 @@ public class ItemFormFragment extends Fragment {
                 if (s.validation.hasWarning(ItemValidator.Warning.EXPIRES_TODAY)) {
                     Toast.makeText(requireContext(), R.string.item_form_warning_today, Toast.LENGTH_LONG).show();
                 }
-                Toast.makeText(requireContext(), R.string.item_form_saved, Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), itemId == null ? R.string.item_form_saved
+                        : R.string.item_form_updated, Toast.LENGTH_SHORT).show();
                 NavHostFragment.findNavController(this).popBackStack();
                 break;
             default:

@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel;
 
 import com.deadline.app.data.local.ExpirationItem;
 import com.deadline.app.data.repository.ItemRepository;
+import com.deadline.app.domain.ItemEditor;
 import com.deadline.app.domain.ItemType;
 import com.deadline.app.domain.ItemValidator;
 import com.deadline.app.reminders.ReminderPlanner;
@@ -56,6 +57,39 @@ public class ItemFormViewModel extends ViewModel {
                 return;
             }
             reminderPlanner.schedule(result.getData());     // NoOp jusqu'à US-14
+            state.postValue(SaveState.success(v));
+        });
+    }
+
+    private LiveData<ExpirationItem> editedItem;
+
+    /** US-09 : lecture de l'élément à modifier (filtrée par userId dans le Repository). Null = introuvable. */
+    public LiveData<ExpirationItem> observeItem(String itemId) {
+        if (editedItem == null) editedItem = repository.observeById(itemId);
+        return editedItem;
+    }
+
+    /**
+     * US-09 : enregistre la modification avec les mêmes validations que l'ajout.
+     * Si la date change, renewalStarted repasse à false ; les rappels sont reprogrammés dans tous les cas (F-32).
+     */
+    public void saveEdit(ExpirationItem original, ItemType type, String name, String category,
+                         String dateText, int reminderDays, String notes) {
+        ItemValidator.Result v = ItemValidator.validate(
+                type, name, category, dateText, reminderDays, notes, LocalDate.now());
+        if (!v.isValid()) {
+            state.setValue(SaveState.fieldErrors(v));
+            return;
+        }
+        state.setValue(SaveState.loading());
+        ExpirationItem edited = ItemEditor.apply(original, type, name, category,
+                v.expirationDate(), reminderDays, notes, Instant.now());
+        repository.update(edited, result -> {
+            if (!result.isSuccess()) {
+                state.postValue(SaveState.storageError());   // aucun faux succès
+                return;
+            }
+            reminderPlanner.schedule(result.getData());
             state.postValue(SaveState.success(v));
         });
     }
