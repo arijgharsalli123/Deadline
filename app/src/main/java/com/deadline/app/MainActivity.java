@@ -9,10 +9,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.navigation.NavController;
+import androidx.navigation.NavDestination;
+import androidx.navigation.NavGraph;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -25,6 +28,18 @@ public class MainActivity extends AppCompatActivity {
             R.id.itemListFragment,
             R.id.settingsFragment
     ));
+
+    private static final Set<Integer> PRIVATE_DESTINATIONS = new HashSet<>(Arrays.asList(
+            R.id.dashboardFragment,
+            R.id.itemListFragment,
+            R.id.settingsFragment,
+            R.id.itemFormFragment,
+            R.id.itemDetailFragment,
+            R.id.guideFragment,
+            R.id.typePickerFragment
+    ));
+
+    private NavController navController;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,7 +69,27 @@ public class MainActivity extends AppCompatActivity {
                 getSupportFragmentManager()
                         .findFragmentById(R.id.nav_host_fragment);
 
-        NavController navController = host.getNavController();
+        if (host == null) {
+            throw new IllegalStateException("NavHostFragment introuvable");
+        }
+
+        navController = host.getNavController();
+
+        if (savedInstanceState == null) {
+            NavGraph graph = navController.getNavInflater()
+                    .inflate(R.navigation.nav_graph);
+
+            boolean loggedIn =
+                    FirebaseAuth.getInstance().getCurrentUser() != null;
+
+            graph.setStartDestination(
+                    loggedIn
+                            ? R.id.dashboardFragment
+                            : R.id.loginFragment
+            );
+
+            navController.setGraph(graph);
+        }
 
         BottomNavigationView bottomNav = findViewById(R.id.bottom_nav);
 
@@ -71,5 +106,23 @@ public class MainActivity extends AppCompatActivity {
                                         : View.GONE
                         )
         );
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+
+        if (navController == null) return;
+
+        NavDestination destination = navController.getCurrentDestination();
+
+        boolean loggedIn =
+                FirebaseAuth.getInstance().getCurrentUser() != null;
+
+        if (!loggedIn
+                && destination != null
+                && PRIVATE_DESTINATIONS.contains(destination.getId())) {
+            navController.navigate(R.id.action_global_to_login);
+        }
     }
 }
