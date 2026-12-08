@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.deadline.app.catalog.DocumentType;
 import com.deadline.app.data.local.ExpirationItem;
 import com.deadline.app.data.repository.ItemRepository;
 import com.deadline.app.domain.ItemEditor;
@@ -28,6 +29,19 @@ public class ItemFormViewModel extends ViewModel {
 
     public LiveData<SaveState> state() { return state; }
 
+    // US-13 : type choisi dans le catalogue (null = « Autre »). Garde l'état après une rotation.
+    private String documentTypeId;
+    private Integer startLeadDays;
+
+    /** Type choisi dans le catalogue, ou null pour « Autre » (documentTypeId vide, RM-11). */
+    public void setCatalogChoice(DocumentType type) {
+        documentTypeId = type == null ? null : type.code;
+        startLeadDays = type == null ? null : type.startLeadDays;
+    }
+
+    /** Délai de démarrage lu dans le champ du formulaire (modifiable, RM-12). Null = aucun. */
+    public void setStartLeadDays(Integer days) { startLeadDays = days; }
+
     /** dateText : AAAA-MM-JJ (le sélecteur de date fournit une date calendaire, RM-05). */
     public void save(ItemType type, String name, String category, String dateText,
                      int reminderDays, String notes) {
@@ -46,6 +60,8 @@ public class ItemFormViewModel extends ViewModel {
         item.expirationDate = v.expirationDate();     // LocalDate, sans heure ni fuseau (RM-05)
         item.notes = notes == null || notes.isEmpty() ? null : notes;
         item.reminderDays = reminderDays;
+        item.documentTypeId = documentTypeId;        // US-13 : null pour « Autre »
+        item.startLeadDays = startLeadDays;
         String now = Instant.now().toString();        // ISO 8601
         item.createdAt = now;
         item.updatedAt = now;
