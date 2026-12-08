@@ -31,6 +31,7 @@ android {
             )
         }
     }
+    testOptions { unitTests { isIncludeAndroidResources = true } }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -67,4 +68,8 @@ implementation(libs.work.runtime)
 // Firebase
 implementation(platform(libs.firebase.bom))
 implementation(libs.firebase.auth)
+testImplementation("org.robolectric:robolectric:4.16")
+testImplementation("androidx.test:core:1.7.0")
+testImplementation("androidx.fragment:fragment-testing:1.8.9")
+debugImplementation("androidx.fragment:fragment-testing-manifest:1.8.9")
 }
