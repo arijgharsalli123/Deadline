@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="row_subtitle">%1$s · %2$s</string>
+    <string name="row_due_today">Échéance aujourd\'hui</string>
+    <string name="row_overdue">Expiré depuis %d j</string>
+    <plurals name="row_days_left">
+        <item quantity="one">%d jour restant</item>
+        <item quantity="other">%d jours restants</item>
+    </plurals>
+</resources>
