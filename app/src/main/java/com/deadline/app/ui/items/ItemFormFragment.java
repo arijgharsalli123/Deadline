@@ -14,6 +14,10 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.deadline.app.R;
+import com.deadline.app.catalog.CatalogRepository;
+import com.deadline.app.catalog.DocumentType;
+import com.deadline.app.data.local.AppDatabase;
+import com.deadline.app.ui.guide.TypePickerFragment;
 import com.deadline.app.data.local.ExpirationItem;
 import com.deadline.app.domain.Categories;
 import com.deadline.app.domain.ItemType;
@@ -32,6 +36,8 @@ import java.util.Map;
 public class ItemFormFragment extends Fragment {
 
     private ItemFormViewModel viewModel;
+    private TextInputLayout startLeadLayout;
+    private TextInputEditText startLeadEdit;
     private TextInputLayout nameLayout, categoryLayout, dateLayout, reminderLayout, notesLayout;
     private TextInputEditText nameEdit, dateEdit, notesEdit;
     private AutoCompleteTextView categoryDrop, reminderDrop;
@@ -66,6 +72,19 @@ public class ItemFormFragment extends Fragment {
         categoryDrop = v.findViewById(R.id.category_drop);
         reminderDrop = v.findViewById(R.id.reminder_drop);
         saveButton = v.findViewById(R.id.save_button);
+        startLeadLayout = v.findViewById(R.id.start_lead_layout);
+        startLeadEdit = v.findViewById(R.id.start_lead_edit);
+        View pickButton = v.findViewById(R.id.pick_type_button);
+        if (itemId != null) {
+            // Modification : le choix du type et le délai de démarrage ne se changent pas ici (voir docs/US-13-notes.md).
+            pickButton.setVisibility(View.GONE);
+            startLeadLayout.setVisibility(View.GONE);
+        } else {
+            pickButton.setOnClickListener(x ->
+                    NavHostFragment.findNavController(this).navigate(R.id.typePickerFragment));
+            getParentFragmentManager().setFragmentResultListener(TypePickerFragment.RESULT_KEY,
+                    getViewLifecycleOwner(), (key, b) -> applyChoice(b.getString(TypePickerFragment.RESULT_CODE, "")));
+        }
 
         categoryDrop.setAdapter(new ArrayAdapter<>(requireContext(),
                 android.R.layout.simple_list_item_1, Categories.ALL));
@@ -99,6 +118,17 @@ public class ItemFormFragment extends Fragment {
             int idx = indexOfReminder(reminderDrop.getText().toString());
             int reminder = idx >= 0 ? Categories.REMINDER_DAYS.get(idx) : -1;
             if (itemId == null) {
+                startLeadLayout.setError(null);
+                String sl = text(startLeadEdit).trim();
+                Integer days = null;
+                if (!sl.isEmpty()) {
+                    try { days = Integer.parseInt(sl); } catch (NumberFormatException e) { days = -1; }
+                    if (days < 0 || days > 365) {
+                        startLeadLayout.setError(getString(R.string.item_form_error_start_lead));
+                        return;
+                    }
+                }
+                viewModel.setStartLeadDays(days);
                 viewModel.save(type, text(nameEdit), categoryDrop.getText().toString(), text(dateEdit),
                         reminder, text(notesEdit));
             } else if (original == null) {
@@ -126,6 +156,30 @@ public class ItemFormFragment extends Fragment {
                 }
             });
         }
+    }
+
+    /** US-13 : pré-remplit depuis le catalogue ; tout reste modifiable (RM-12). code vide = « Autre ». */
+    private void applyChoice(String code) {
+        if (code == null || code.isEmpty()) {
+            viewModel.setCatalogChoice(null);   // « Autre » : documentTypeId vide, champs laissés tels quels
+            return;
+        }
+        CatalogRepository.get(requireContext()).load(AppDatabase.writeExecutor, (types, ok) -> {
+            if (!isAdded()) return;
+            requireActivity().runOnUiThread(() -> {
+                if (!isAdded()) return;
+                DocumentType t = CatalogRepository.get(requireContext()).findByCode(code);
+                if (t == null) { viewModel.setCatalogChoice(null); return; }
+                viewModel.setCatalogChoice(t);
+                String lang = getResources().getConfiguration().getLocales().get(0).getLanguage();
+                typeGroup.check(R.id.type_document);
+                nameEdit.setText(t.nameFor(lang));
+                categoryDrop.setText(t.category, false);
+                int i = Categories.REMINDER_DAYS.indexOf(t.defaultReminderDays);
+                if (i >= 0) reminderDrop.setText(reminderLabels[i], false);
+                startLeadEdit.setText(t.startLeadDays == null ? "" : String.valueOf(t.startLeadDays));
+            });
+        });
     }
 
     private void fill(ExpirationItem item) {

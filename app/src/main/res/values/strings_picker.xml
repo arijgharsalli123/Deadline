@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="picker_search_hint">Rechercher un type</string>
+    <string name="picker_other">Autre (saisie libre)</string>
+    <string name="picker_no_result">Aucun type ne correspond. Utilisez « Autre ».</string>
+    <string name="picker_error_catalog">Le catalogue n\'a pas pu être lu. Utilisez « Autre ».</string>
+    <string name="item_form_pick_type">Choisir un type tunisien</string>
+    <string name="item_form_hint_start_lead">Commencer la démarche (jours avant, facultatif)</string>
+    <string name="item_form_error_start_lead">Entrez un nombre de jours entre 0 et 365.</string>
+</resources>

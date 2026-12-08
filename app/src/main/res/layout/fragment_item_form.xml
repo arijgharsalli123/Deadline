@@ -15,6 +15,11 @@
                 android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="@string/item_form_type_subscription" />
         </RadioGroup>
 
+        <com.google.android.material.button.MaterialButton android:id="@+id/pick_type_button"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:minHeight="48dp" android:text="@string/item_form_pick_type" />
+
         <com.google.android.material.textfield.TextInputLayout android:id="@+id/name_layout"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="12dp" android:hint="@string/item_form_hint_name" app:counterEnabled="true" app:counterMaxLength="100">
@@ -44,6 +49,14 @@
             android:layout_marginTop="12dp" android:hint="@string/item_form_hint_reminder">
             <AutoCompleteTextView android:id="@+id/reminder_drop" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/start_lead_layout"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:hint="@string/item_form_hint_start_lead">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/start_lead_edit"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="number" android:maxLength="3" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout android:id="@+id/notes_layout"

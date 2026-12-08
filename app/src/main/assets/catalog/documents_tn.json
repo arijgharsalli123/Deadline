@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "types": [
+    {
+      "code": "cin",
+      "nameFr": "Carte d'identité nationale (CIN)",
+      "nameAr": "بطاقة التعريف الوطنية",
+      "category": "Identité",
+      "defaultReminderDays": 30,
+      "startLeadDays": 30,
+      "validityYears": null,
+      "guide": null
+    },
+    {
+      "code": "passeport",
+      "nameFr": "Passeport",
+      "nameAr": "جواز السفر",
+      "category": "Identité",
+      "defaultReminderDays": 30,
+      "startLeadDays": 30,
+      "validityYears": null,
+      "guide": null
+    },
+    {
+      "code": "permis",
+      "nameFr": "Permis de conduire",
+      "nameAr": "رخصة السياقة",
+      "category": "Véhicule",
+      "defaultReminderDays": 14,
+      "startLeadDays": 14,
+      "validityYears": null,
+      "guide": null
+    },
+    {
+      "code": "assurance_auto",
+      "nameFr": "Assurance auto",
+      "nameAr": "تأمين السيارة",
+      "category": "Assurance",
+      "defaultReminderDays": 14,
+      "startLeadDays": 15,
+      "validityYears": null,
+      "guide": null
+    },
+    {
+      "code": "visite_technique",
+      "nameFr": "Visite technique",
+      "nameAr": "الفحص الفني للسيارة",
+      "category": "Véhicule",
+      "defaultReminderDays": 14,
+      "startLeadDays": 14,
+      "validityYears": null,
+      "guide": null
+    },
+    {
+      "code": "vignette",
+      "nameFr": "Vignette (taxe de circulation)",
+      "nameAr": "معلوم الجولان",
+      "category": "Véhicule",
+      "defaultReminderDays": 14,
+      "startLeadDays": 14,
+      "validityYears": null,
+      "guide": null
+    },
+    {
+      "code": "carte_sejour",
+      "nameFr": "Carte de séjour",
+      "nameAr": "بطاقة الإقامة",
+      "category": "Identité",
+      "defaultReminderDays": 30,
+      "startLeadDays": 45,
+      "validityYears": null,
+      "guide": null
+    },
+    {
+      "code": "assurance_sante",
+      "nameFr": "Assurance santé",
+      "nameAr": "التأمين على المرض",
+      "category": "Santé",
+      "defaultReminderDays": 30,
+      "startLeadDays": 30,
+      "validityYears": null,
+      "guide": null
+    },
+    {
+      "code": "abonnement_telecom",
+      "nameFr": "Abonnement internet ou mobile",
+      "nameAr": "اشتراك الإنترنت أو الهاتف",
+      "category": "Abonnement",
+      "defaultReminderDays": 14,
+      "startLeadDays": 15,
+      "validityYears": null,
+      "guide": null
+    },
+    {
+      "code": "visa",
+      "nameFr": "Visa",
+      "nameAr": "تأشيرة",
+      "category": "Identité",
+      "defaultReminderDays": 30,
+      "startLeadDays": 30,
+      "validityYears": null,
+      "guide": null
+    }
+  ]
+}
