@@ -1,9 +1,9 @@
-﻿FROM eclipse-temurin:17-jdk
+FROM eclipse-temurin:17-jdk
 
 ENV ANDROID_HOME=/opt/android-sdk
 ENV PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin"
 
-RUN apt-get update && apt-get install -y --no-install-recommends unzip wget \
+RUN apt-get update && apt-get install -y --no-install-recommends unzip wget dos2unix \
     && rm -rf /var/lib/apt/lists/*
 
 # Outils en ligne de commande Android
@@ -18,6 +18,6 @@ RUN yes | sdkmanager --sdk_root=$ANDROID_HOME --licenses > /dev/null \
 
 WORKDIR /app
 COPY . .
-RUN chmod +x gradlew
+RUN dos2unix gradlew && chmod +x gradlew
 
 CMD ["./gradlew", "testDebugUnitTest", "assembleDebug", "--no-daemon"]

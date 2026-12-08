@@ -1,4 +1,4 @@
-﻿name: build
+name: build
 
 on:
   pull_request:
@@ -18,6 +18,10 @@ jobs:
           java-version: '17'
 
       - uses: gradle/actions/setup-gradle@v4
+      - name: Créer google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: echo "$GOOGLE_SERVICES_JSON" | base64 --decode > app/google-services.json
 
       - name: Tests unitaires et compilation
         run: ./gradlew testDebugUnitTest assembleDebug --no-daemon
