@@ -1,13 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/screen_item_list"
-        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+    <!-- Barre de filtres (US-20). La recherche d'Arij (US-22) se place au-dessus, dans slot_search. -->
+    <FrameLayout android:id="@+id/slot_search" android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
-</FrameLayout>
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none" android:paddingHorizontal="12dp">
+        <com.google.android.material.chip.ChipGroup android:id="@+id/filter_categories"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            app:singleLine="true" app:singleSelection="true" />
+    </HorizontalScrollView>
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none" android:paddingHorizontal="12dp">
+        <com.google.android.material.chip.ChipGroup android:id="@+id/filter_statuses"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            app:singleLine="true" app:singleSelection="true" />
+    </HorizontalScrollView>
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/filter_sort"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginStart="8dp" android:minHeight="48dp" />
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/list_items"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:clipToPadding="false" android:padding="12dp" />
+
+        <!-- Aucun élément du tout -->
+        <LinearLayout android:id="@+id/list_empty_block" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:orientation="vertical" android:gravity="center"
+            android:padding="24dp" android:visibility="gone">
+            <TextView android:id="@+id/list_empty_text" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:gravity="center" android:text="@string/empty_items_message" />
+            <Button android:id="@+id/list_empty_add" style="@style/Widget.Material3.Button"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:minHeight="48dp" android:text="@string/empty_items_button" />
+        </LinearLayout>
+
+        <!-- Des éléments existent mais aucun ne correspond aux filtres -->
+        <LinearLayout android:id="@+id/list_no_match_block" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:orientation="vertical" android:gravity="center"
+            android:padding="24dp" android:visibility="gone">
+            <TextView android:id="@+id/list_no_match_text" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:gravity="center" android:text="@string/list_no_match" />
+            <Button android:id="@+id/list_clear_filters" style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:minHeight="48dp" android:text="@string/list_clear_filters" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <Button android:id="@+id/list_add" style="@style/Widget.Material3.Button"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_margin="12dp" android:minHeight="48dp" android:text="@string/action_add" />
+</LinearLayout>
