@@ -38,7 +38,7 @@
             android:padding="24dp" android:visibility="gone">
             <TextView android:id="@+id/list_empty_text" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:gravity="center" android:text="@string/empty_items_message" />
-            <Button android:id="@+id/list_empty_add" style="@style/Widget.Material3.Button"
+            <com.google.android.material.button.MaterialButton android:id="@+id/list_empty_add" style="@style/Widget.Material3.Button"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="16dp" android:minHeight="48dp" android:text="@string/empty_items_button" />
         </LinearLayout>
@@ -49,13 +49,13 @@
             android:padding="24dp" android:visibility="gone">
             <TextView android:id="@+id/list_no_match_text" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:gravity="center" android:text="@string/list_no_match" />
-            <Button android:id="@+id/list_clear_filters" style="@style/Widget.Material3.Button.OutlinedButton"
+            <com.google.android.material.button.MaterialButton android:id="@+id/list_clear_filters" style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="16dp" android:minHeight="48dp" android:text="@string/list_clear_filters" />
         </LinearLayout>
     </FrameLayout>
 
-    <Button android:id="@+id/list_add" style="@style/Widget.Material3.Button"
+    <com.google.android.material.button.MaterialButton android:id="@+id/list_add" style="@style/Widget.Material3.Button"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_margin="12dp" android:minHeight="48dp" android:text="@string/action_add" />
 </LinearLayout>
