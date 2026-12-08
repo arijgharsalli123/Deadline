@@ -5,6 +5,9 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.CheckBox;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -19,7 +22,9 @@ import com.deadline.app.catalog.DocumentType;
 import com.deadline.app.catalog.GuideFreshness;
 import com.deadline.app.catalog.RenewalGuide;
 import com.deadline.app.data.local.AppDatabase;
+import com.deadline.app.data.local.ChecklistProgress;
 import com.deadline.app.data.local.ExpirationItem;
+import com.deadline.app.domain.ChecklistSummary;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -35,6 +40,10 @@ public class GuideFragment extends Fragment {
     private ExpirationItem item;
     private List<DocumentType> types;
     private View root;
+    private ChecklistViewModel checklist;
+    private List<ChecklistProgress> progress;
+    private RenewalGuide shown;
+    private boolean building;
 
     public GuideFragment() { super(R.layout.fragment_guide); }
 
@@ -43,6 +52,10 @@ public class GuideFragment extends Fragment {
         root = v;
         String itemId = getArguments() == null ? null : getArguments().getString("itemId");
         vm = new ViewModelProvider(this, new GuideViewModelFactory(requireContext())).get(GuideViewModel.class);
+        checklist = new ViewModelProvider(this, new GuideViewModelFactory(requireContext())).get(ChecklistViewModel.class);
+        if (itemId != null) {
+            checklist.progress(itemId).observe(getViewLifecycleOwner(), p -> { progress = p; renderChecklist(); });
+        }
         if (itemId == null) { showMessage(R.string.guide_none_other); return; }
 
         vm.observeItem(itemId).observe(getViewLifecycleOwner(), i -> { item = i; render(); });
@@ -81,6 +94,8 @@ public class GuideFragment extends Fragment {
         section(R.id.guide_cost_block, R.id.guide_cost, g.costNote);
         section(R.id.guide_duration_block, R.id.guide_duration, g.durationNote);
 
+        shown = g;
+        renderChecklist();
         View link = root.findViewById(R.id.guide_link);
         if (g.officialUrl == null) {
             link.setVisibility(View.GONE);
@@ -93,6 +108,42 @@ public class GuideFragment extends Fragment {
                 }
             });
         }
+    }
+
+    /** US-17 : cases à cocher, progression « n sur total », bouton « démarche entamée ». */
+    private void renderChecklist() {
+        View slot = root.findViewById(R.id.slot_checklist);
+        if (shown == null || item == null || shown.steps.isEmpty()) { slot.setVisibility(View.GONE); return; }
+        slot.setVisibility(View.VISIBLE);
+        int total = shown.steps.size();
+        int done = ChecklistSummary.doneCount(total, progress);
+        ((TextView) root.findViewById(R.id.checklist_progress_text)).setText(getString(R.string.checklist_progress, done, total));
+        ProgressBar bar = root.findViewById(R.id.checklist_progress_bar);
+        bar.setMax(total);
+        bar.setProgress(done);
+        LinearLayout box = root.findViewById(R.id.checklist_steps);
+        building = true;
+        box.removeAllViews();
+        for (int i = 0; i < total; i++) {
+            CheckBox cb = new CheckBox(requireContext());
+            cb.setText(shown.steps.get(i));
+            cb.setMinHeight((int) (48 * getResources().getDisplayMetrics().density));
+            cb.setChecked(ChecklistSummary.isDone(i, progress));
+            final String stepId = ChecklistSummary.stepId(i);
+            cb.setOnCheckedChangeListener((b, checked) -> {
+                if (!building) checklist.setDone(item.id, stepId, checked);
+            });
+            box.addView(cb);
+        }
+        building = false;
+        View btn = root.findViewById(R.id.renewal_started_button);
+        btn.setVisibility(item.renewalStarted ? View.GONE : View.VISIBLE);
+        root.findViewById(R.id.renewal_started_note).setVisibility(item.renewalStarted ? View.VISIBLE : View.GONE);
+        btn.setOnClickListener(x -> checklist.markRenewalStarted(item,
+                () -> { if (isAdded()) requireActivity().runOnUiThread(() ->
+                        Toast.makeText(requireContext(), R.string.checklist_started_toast, Toast.LENGTH_SHORT).show()); },
+                () -> { if (isAdded()) requireActivity().runOnUiThread(() ->
+                        Toast.makeText(requireContext(), R.string.checklist_error, Toast.LENGTH_LONG).show()); }));
     }
 
     private void showMessage(int res) {
