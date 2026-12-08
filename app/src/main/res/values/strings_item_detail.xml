@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="item_detail_label_expiration">Date d\'expiration</string>
+    <string name="item_detail_label_reminder">Rappel</string>
+    <string name="item_detail_label_notes">Notes</string>
+    <string name="item_detail_no_notes">Aucune note</string>
+    <string name="item_detail_delete_title">Supprimer cet élément ?</string>
+    <string name="item_detail_delete_message">Cette action est définitive. Les rappels de cet élément seront annulés.</string>
+    <string name="item_detail_deleted">Élément supprimé</string>
+    <string name="item_detail_error_read">Impossible de lire cet élément.</string>
+    <string name="item_detail_error_delete">La suppression a échoué. L\'élément n\'a pas été supprimé.</string>
+    <string name="item_form_updated">Élément modifié</string>
+</resources>

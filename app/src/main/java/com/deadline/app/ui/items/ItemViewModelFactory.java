@@ -39,6 +39,9 @@ public class ItemViewModelFactory implements ViewModelProvider.Factory {
         if (modelClass.isAssignableFrom(ItemFormViewModel.class)) {
             return (T) new ItemFormViewModel(repository, reminderPlanner);
         }
+        if (modelClass.isAssignableFrom(ItemDetailViewModel.class)) {
+            return (T) new ItemDetailViewModel(repository, reminderPlanner);
+        }
         throw new IllegalArgumentException("ViewModel inconnu : " + modelClass.getName());
     }
 }
