@@ -18,7 +18,7 @@
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/picker_list"
         android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
 
-    <Button android:id="@+id/picker_other" style="@style/Widget.Material3.Button.OutlinedButton"
+    <com.google.android.material.button.MaterialButton android:id="@+id/picker_other" style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:minHeight="48dp" android:text="@string/picker_other" />
 </LinearLayout>
