@@ -60,8 +60,21 @@
                 android:layout_marginTop="16dp" android:minHeight="48dp" android:text="@string/guide_open_link" />
 
             <!-- Emplacement de la checklist (US-17) -->
-            <FrameLayout android:id="@+id/slot_checklist" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+            <LinearLayout android:id="@+id/slot_checklist" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="vertical">
+                <TextView android:id="@+id/checklist_progress_text" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:textStyle="bold" android:textSize="16sp" />
+                <ProgressBar android:id="@+id/checklist_progress_bar" style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+                <LinearLayout android:id="@+id/checklist_steps" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/renewal_started_button"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:minHeight="48dp" android:text="@string/checklist_started" />
+                <TextView android:id="@+id/renewal_started_note" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:text="@string/checklist_started_done" android:visibility="gone" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </FrameLayout>

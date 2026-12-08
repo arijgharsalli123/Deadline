@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.deadline.app.data.auth.UserIdProvider;
 import com.deadline.app.data.local.AppDatabase;
 import com.deadline.app.data.repository.ItemRepositoryImpl;
+import com.deadline.app.reminders.NoOpReminderPlanner;
 
 /** TEMPORAIRE : identifiant de test comme ItemViewModelFactory (US-07) jusqu'à la fin de US-05. */
 public class GuideViewModelFactory implements ViewModelProvider.Factory {
@@ -22,6 +23,12 @@ public class GuideViewModelFactory implements ViewModelProvider.Factory {
         if (modelClass.isAssignableFrom(GuideViewModel.class)) {
             return (T) new GuideViewModel(new ItemRepositoryImpl(
                     AppDatabase.getInstance(context).itemDao(), TEST_USER, AppDatabase.writeExecutor));
+        }
+        if (modelClass.isAssignableFrom(ChecklistViewModel.class)) {
+            AppDatabase db = AppDatabase.getInstance(context);
+            return (T) new ChecklistViewModel(db.checklistDao(),
+                    new ItemRepositoryImpl(db.itemDao(), TEST_USER, AppDatabase.writeExecutor),
+                    new NoOpReminderPlanner(), TEST_USER.getCurrentUserId(), AppDatabase.writeExecutor);
         }
         throw new IllegalArgumentException("ViewModel inconnu : " + modelClass.getName());
     }

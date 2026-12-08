@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="checklist_progress">%1$d sur %2$d étapes faites</string>
+    <string name="checklist_started">J\'ai commencé la démarche</string>
+    <string name="checklist_started_done">Démarche entamée : les rappels de démarrage sont arrêtés. Les rappels de la veille et du jour J restent actifs.</string>
+    <string name="checklist_started_toast">Démarche notée comme entamée.</string>
+    <string name="checklist_error">Impossible d\'enregistrer. Réessayez.</string>
+</resources>
