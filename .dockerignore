@@ -1,0 +1,7 @@
+.git
+.gradle
+build
+app/build
+.idea
+local.properties
+app/google-services.json

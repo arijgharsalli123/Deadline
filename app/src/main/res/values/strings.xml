@@ -1,0 +1,53 @@
+<resources>
+  <string name="app_name">Deadline</string>
+  <string name="nav_home">Accueil</string>
+  <string name="nav_items">Mes éléments</string>
+  <string name="nav_settings">Paramètres</string>
+  <string name="screen_login">Connexion</string>
+  <string name="screen_register">Inscription</string>
+  <string name="screen_dashboard">Tableau de bord</string>
+  <string name="screen_item_list">Liste des éléments</string>
+  <string name="screen_item_form">Ajouter / modifier un élément</string>
+  <string name="screen_item_detail">Détail de l\'élément</string>
+  <string name="screen_type_picker">Choix du type de document</string>
+  <string name="screen_guide">Fiche de renouvellement</string>
+  <string name="screen_settings">Paramètres</string>
+  <!-- Statuts -->
+  <string name="status_expired">Expiré</string>
+  <string name="status_today">Aujourd\'hui</string>
+  <string name="status_soon">Bientôt</string>
+  <string name="status_active">Actif</string>
+
+  <!-- Actions communes -->
+  <string name="action_add">Ajouter</string>
+  <string name="action_save">Enregistrer</string>
+  <string name="action_cancel">Annuler</string>
+  <string name="action_delete">Supprimer</string>
+  <string name="action_edit">Modifier</string>
+  <string name="action_confirm">Confirmer</string>
+  <string name="action_retry">Réessayer</string>
+
+  <!-- États vides et erreurs -->
+  <string name="empty_items_message">Aucun élément enregistré pour le moment.</string>
+  <string name="empty_items_button">Ajouter mon premier élément</string>
+  <string name="error_storage">Une erreur est survenue. Veuillez réessayer.</string>
+  <string name="error_not_logged_in">Vous n\'êtes pas connecté.</string>
+
+  <!-- Authentification (US-05, US-06, US-23) -->
+  <string name="auth_email">Adresse e-mail</string>
+  <string name="auth_password">Mot de passe</string>
+  <string name="auth_password_confirm">Confirmer le mot de passe</string>
+  <string name="auth_login_button">Se connecter</string>
+  <string name="auth_register_button">Créer un compte</string>
+  <string name="auth_forgot_password">Mot de passe oublié ?</string>
+  <string name="auth_logout">Se déconnecter</string>
+  <string name="auth_error_email_invalid">Adresse e-mail invalide.</string>
+  <string name="auth_error_password_weak">Mot de passe trop faible (6 caractères minimum).</string>
+  <string name="auth_error_password_mismatch">Les mots de passe ne correspondent pas.</string>
+  <string name="auth_error_email_taken">Cette adresse e-mail est déjà utilisée.</string>
+  <string name="auth_error_credentials">E-mail ou mot de passe incorrect.</string>
+  <string name="auth_error_network">Réseau indisponible. Vérifiez votre connexion.</string>
+
+  <!-- Rappels -->
+  <string name="channel_reminders_name">Rappels d\'échéances</string>
+</resources>

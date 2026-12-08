@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="status_expired">#C62828</color>
+    <color name="status_today">#BF360C</color>
+    <color name="status_soon">#F9A825</color>
+    <color name="status_active">#2E7D32</color>
+    <color name="on_status_dark">#FFFFFF</color>
+    <color name="on_status_soon">#000000</color>
+</resources>
