@@ -1,13 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_width="match_parent" android:layout_height="match_parent">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/screen_dashboard"
-        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+    <!-- Etat vide (F-22) : message + bouton d'ajout -->
+    <LinearLayout android:id="@+id/dash_empty" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:orientation="vertical"
+        android:gravity="center" android:padding="24dp" android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:gravity="center" android:text="@string/empty_items_message"
+            android:textAppearance="?attr/textAppearanceBodyLarge" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/dash_empty_add" style="@style/Widget.Material3.Button"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:minHeight="48dp" android:text="@string/empty_items_button" />
+    </LinearLayout>
 
+    <androidx.core.widget.NestedScrollView android:id="@+id/dash_content"
+        android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <!-- Emplacement de la bannière de notifications désactivées (US-21) -->
+            <FrameLayout android:id="@+id/slot_notifications_banner"
+                android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginTop="8dp">
+                <TextView android:id="@+id/dash_total" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:gravity="center" android:textSize="28sp" android:textStyle="bold" />
+                <TextView android:id="@+id/dash_soon" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:gravity="center" android:textSize="28sp" android:textStyle="bold" />
+                <TextView android:id="@+id/dash_expired" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:gravity="center" android:textSize="28sp" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:gravity="center" android:text="@string/dash_label_total" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:gravity="center" android:text="@string/dash_label_soon" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:gravity="center" android:text="@string/dash_label_expired" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/dash_start_block" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/dash_section_start_now" android:textStyle="bold" android:textSize="18sp"
+                    android:layout_marginBottom="8dp" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/dash_start_list"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/dash_upcoming_block" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/dash_section_upcoming" android:textStyle="bold" android:textSize="18sp"
+                    android:layout_marginBottom="8dp" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/dash_upcoming_list"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/dash_expired_block" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/dash_section_expired" android:textStyle="bold" android:textSize="18sp"
+                    android:layout_marginBottom="8dp" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/dash_expired_list"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/dash_add" style="@style/Widget.Material3.Button"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:minHeight="48dp" android:text="@string/action_add" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </FrameLayout>

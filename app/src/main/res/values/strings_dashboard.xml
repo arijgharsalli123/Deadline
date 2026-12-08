@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_label_total">Éléments</string>
+    <string name="dash_label_soon">Bientôt</string>
+    <string name="dash_label_expired">Expirés</string>
+    <string name="dash_section_start_now">À démarrer maintenant</string>
+    <string name="dash_section_upcoming">Prochaines échéances</string>
+    <string name="dash_section_expired">Expirés</string>
+</resources>

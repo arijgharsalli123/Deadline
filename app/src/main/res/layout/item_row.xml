@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp" android:clickable="true" android:focusable="true"
+    android:minHeight="64dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="12dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/row_title" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:textStyle="bold" android:textSize="16sp"
+                android:textDirection="locale" android:ellipsize="end" android:maxLines="2" />
+            <TextView android:id="@+id/row_badge" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/row_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="13sp" android:textDirection="locale" />
+        <TextView android:id="@+id/row_days" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="13sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
