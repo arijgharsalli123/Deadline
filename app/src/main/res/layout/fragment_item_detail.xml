@@ -27,7 +27,12 @@
 
         <!-- Zone réservée US-16 : lien vers la fiche de renouvellement. -->
         <FrameLayout android:id="@+id/slot_renewal_link" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+            android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <com.google.android.material.button.MaterialButton android:id="@+id/guide_button"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="48dp" android:text="@string/guide_open" />
+        </FrameLayout>
 
         <com.google.android.material.button.MaterialButton android:id="@+id/edit_button" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="20dp" android:text="@string/action_edit" />

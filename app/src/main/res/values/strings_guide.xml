@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_open">Voir la fiche de renouvellement</string>
+    <string name="guide_open_link">Ouvrir le site officiel</string>
+    <string name="guide_indicative">Informations indicatives : vérifiez toujours auprès de l\'administration.</string>
+    <string name="guide_verified">Vérifié le %s</string>
+    <string name="guide_verified_none">Date de vérification inconnue</string>
+    <string name="guide_warn_not_verified">Cette fiche n\'est pas vérifiée. Ne vous y fiez pas sans contrôler sur le site officiel.</string>
+    <string name="guide_warn_old">Cette fiche a été vérifiée il y a plus de 12 mois. Les règles ont peut-être changé : contrôlez sur le site officiel.</string>
+    <string name="guide_section_docs">Pièces à fournir</string>
+    <string name="guide_section_steps">Étapes</string>
+    <string name="guide_section_where">Où aller</string>
+    <string name="guide_section_cost">Coût indicatif</string>
+    <string name="guide_section_duration">Durée indicative</string>
+    <string name="guide_none_type">Pas encore de fiche pour ce type de document. Consultez le site de l\'administration concernée.</string>
+    <string name="guide_none_other">Pas de fiche pour cet élément (type « Autre »). Choisissez un type du catalogue pour voir une fiche quand elle existe.</string>
+    <string name="guide_no_browser">Aucun navigateur trouvé pour ouvrir le lien.</string>
+</resources>

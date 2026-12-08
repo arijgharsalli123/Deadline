@@ -1,13 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_width="match_parent" android:layout_height="match_parent">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/screen_guide"
-        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+    <TextView android:id="@+id/guide_message" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:padding="24dp" android:visibility="gone" android:textSize="16sp" />
 
+    <ScrollView android:id="@+id/guide_content" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:id="@+id/guide_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="22sp" android:textStyle="bold" android:textDirection="locale" />
+            <TextView android:id="@+id/guide_warning" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:padding="12dp" android:background="@color/status_soon"
+                android:textColor="@color/on_status_soon" android:textStyle="bold" android:visibility="gone" />
+            <TextView android:id="@+id/guide_indicative" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:textStyle="italic" />
+            <TextView android:id="@+id/guide_verified" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <LinearLayout android:id="@+id/guide_docs_block" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginTop="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/guide_section_docs" android:textStyle="bold" android:textSize="16sp" />
+                <TextView android:id="@+id/guide_docs" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textDirection="locale" android:layout_marginTop="4dp" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/guide_steps_block" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginTop="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/guide_section_steps" android:textStyle="bold" android:textSize="16sp" />
+                <TextView android:id="@+id/guide_steps" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textDirection="locale" android:layout_marginTop="4dp" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/guide_where_block" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginTop="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/guide_section_where" android:textStyle="bold" android:textSize="16sp" />
+                <TextView android:id="@+id/guide_where" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textDirection="locale" android:layout_marginTop="4dp" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/guide_cost_block" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginTop="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/guide_section_cost" android:textStyle="bold" android:textSize="16sp" />
+                <TextView android:id="@+id/guide_cost" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textDirection="locale" android:layout_marginTop="4dp" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/guide_duration_block" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginTop="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/guide_section_duration" android:textStyle="bold" android:textSize="16sp" />
+                <TextView android:id="@+id/guide_duration" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textDirection="locale" android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/guide_link"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:minHeight="48dp" android:text="@string/guide_open_link" />
+
+            <!-- Emplacement de la checklist (US-17) -->
+            <FrameLayout android:id="@+id/slot_checklist" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+        </LinearLayout>
+    </ScrollView>
 </FrameLayout>
