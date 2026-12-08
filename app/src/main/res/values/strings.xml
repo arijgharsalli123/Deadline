@@ -50,4 +50,9 @@
 
   <!-- Rappels -->
   <string name="channel_reminders_name">Rappels d\'échéances</string>
+  <string name="auth_error_email_required">L\'adresse e-mail est obligatoire.</string>
+  <string name="auth_error_password_required">Le mot de passe est obligatoire.</string>
+  <string name="auth_error_generic">Une erreur est survenue. Veuillez réessayer.</string>
+  <string name="auth_to_register">Pas de compte ? Créer un compte</string>
+  <string name="auth_to_login">Déjà un compte ? Se connecter</string>
 </resources>
