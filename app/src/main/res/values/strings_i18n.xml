@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language_title">Langue</string>
+    <string name="settings_language_saved">Langue modifiée</string>
+    <string name="settings_language_error">Impossible d\'enregistrer la langue. Réessayez.</string>
+    <!-- Noms de langue : toujours dans leur propre langue, jamais traduits -->
+    <string name="language_fr" translatable="false">Français</string>
+    <string name="language_ar" translatable="false">العربية</string>
+    <string name="category_identite">Identité</string>
+    <string name="category_vehicule">Véhicule</string>
+    <string name="category_assurance">Assurance</string>
+    <string name="category_sante">Santé</string>
+    <string name="category_etudes">Études</string>
+    <string name="category_travail">Travail et contrats</string>
+    <string name="category_abonnement">Abonnement</string>
+    <string name="category_autre">Autre</string>
+</resources>

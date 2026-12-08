@@ -16,6 +16,7 @@ import com.deadline.app.R;
 import com.deadline.app.domain.Categories;
 import com.deadline.app.domain.ItemListQuery;
 import com.deadline.app.domain.ItemStatus;
+import com.deadline.app.ui.common.CategoryLabels;
 import com.deadline.app.ui.common.ItemRowAdapter;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
@@ -54,7 +55,7 @@ public class ItemListFragment extends Fragment {
         list.setAdapter(adapter);
 
         for (String c : Categories.ALL) {
-            categoryChips.addView(chip(c, c));
+            categoryChips.addView(chip(CategoryLabels.label(requireContext(), c), c));
         }
         statusChips.addView(chip(getString(R.string.status_expired), ItemStatus.EXPIRED));
         statusChips.addView(chip(getString(R.string.status_today), ItemStatus.TODAY));

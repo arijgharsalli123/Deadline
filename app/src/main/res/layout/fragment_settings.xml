@@ -1,13 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/screen_settings"
         android:textAppearance="?attr/textAppearanceHeadlineSmall" />
 
-</FrameLayout>
+    <!-- US-18 : choix de la langue. Les autres réglages (US-19) viendront en dessous. -->
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" android:text="@string/settings_language_title"
+        android:textStyle="bold" android:textSize="16sp" />
+
+    <RadioGroup android:id="@+id/settings_language_group" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical">
+        <RadioButton android:id="@+id/settings_language_fr" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/language_fr" />
+        <RadioButton android:id="@+id/settings_language_ar" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/language_ar" />
+    </RadioGroup>
+</LinearLayout>
