@@ -36,7 +36,6 @@ public class ItemFormFragment extends Fragment {
     private AutoCompleteTextView categoryDrop, reminderDrop;
     private RadioGroup typeGroup;
     private MaterialButton saveButton;
-    private String selectedDate = ""; // AAAA-MM-JJ
     private String[] reminderLabels;
 
     public ItemFormFragment() {
@@ -81,7 +80,6 @@ public class ItemFormFragment extends Fragment {
             picker.addOnPositiveButtonClickListener(ms -> {
                 // Le sélecteur renvoie minuit UTC : lire en UTC pour ne jamais décaler la date (RM-05).
                 LocalDate d = Instant.ofEpochMilli(ms).atZone(ZoneOffset.UTC).toLocalDate();
-                selectedDate = d.toString();
                 dateEdit.setText(d.toString());
             });
             picker.show(getParentFragmentManager(), "date");
@@ -92,7 +90,7 @@ public class ItemFormFragment extends Fragment {
             ItemType type = checked == R.id.type_document ? ItemType.DOCUMENT
                     : checked == R.id.type_subscription ? ItemType.SUBSCRIPTION : null;
             int idx = indexOfReminder(reminderDrop.getText().toString());
-            viewModel.save(type, text(nameEdit), categoryDrop.getText().toString(), selectedDate,
+            viewModel.save(type, text(nameEdit), categoryDrop.getText().toString(), text(dateEdit),
                     idx >= 0 ? Categories.REMINDER_DAYS.get(idx) : -1, text(notesEdit));
         });
 
