@@ -12,6 +12,7 @@ import androidx.fragment.app.testing.FragmentScenario;
 import androidx.test.core.app.ApplicationProvider;
 
 import com.deadline.app.R;
+import com.deadline.app.TestApplication;
 import com.deadline.app.data.local.AppDatabase;
 import com.deadline.app.data.local.ExpirationItem;
 import com.deadline.app.ui.dashboard.DashboardFragment;
@@ -30,7 +31,7 @@ import java.time.LocalDate;
 
 /** US-25 : écrans réels dans Robolectric (simulation Android, pas un téléphone). Base réelle, utilisateur de test. */
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 35, application = Application.class, qualifiers = "fr-w360dp-h780dp")
+@Config(sdk = 35, application = TestApplication.class, qualifiers = "fr-w360dp-h780dp")
 public class Us25UiTest {
     @Rule public TestWatcher rec = Us25Support.recorder();
 
