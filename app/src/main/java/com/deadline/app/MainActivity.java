@@ -14,6 +14,8 @@ import androidx.navigation.NavGraph;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
+import com.deadline.app.data.auth.FirebaseUserIdProvider;
+import com.deadline.app.data.auth.UserIdProviderRegistry;
 import com.deadline.app.data.preferences.ThemePreferences;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
@@ -41,11 +43,15 @@ public class MainActivity extends AppCompatActivity {
     ));
 
     private NavController navController;
+    private FirebaseUserIdProvider userIdProvider;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemePreferences.applySavedMode(this);
         super.onCreate(savedInstanceState);
+
+        userIdProvider = new FirebaseUserIdProvider();
+        UserIdProviderRegistry.set(userIdProvider);
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
@@ -114,6 +120,10 @@ public class MainActivity extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
 
+        if (userIdProvider != null) {
+            userIdProvider.startListening();
+        }
+
         if (navController == null) return;
 
         NavDestination destination = navController.getCurrentDestination();
@@ -126,5 +136,13 @@ public class MainActivity extends AppCompatActivity {
                 && PRIVATE_DESTINATIONS.contains(destination.getId())) {
             navController.navigate(R.id.action_global_to_login);
         }
+    }
+
+    @Override
+    protected void onStop() {
+        if (userIdProvider != null) {
+            userIdProvider.stopListening();
+        }
+        super.onStop();
     }
 }
