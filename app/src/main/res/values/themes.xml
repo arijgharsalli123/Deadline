@@ -1,8 +1,34 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
     <style name="Base.Theme.Deadline" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/brand_terracotta_button</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">#F6DAD5</item>
+        <item name="colorOnPrimaryContainer">#54201B</item>
+
+        <item name="colorSecondary">@color/brand_plum</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/brand_salmon</item>
+        <item name="colorOnSecondaryContainer">@color/brand_plum</item>
+
+        <item name="colorTertiary">@color/brand_terracotta</item>
+        <item name="colorOnTertiary">@color/white</item>
+
+        <item name="android:colorBackground">@color/brand_cream</item>
+        <item name="colorOnBackground">@color/brand_plum</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/brand_plum</item>
+        <item name="colorSurfaceVariant">#F0E5E1</item>
+        <item name="colorOnSurfaceVariant">#51444D</item>
+        <item name="colorOutline">#85757B</item>
+        <item name="colorError">#B3261E</item>
+        <item name="colorOnError">@color/white</item>
+
+        <item name="android:colorAccent">@color/brand_terracotta_button</item>
+        <item name="android:statusBarColor">@color/brand_cream</item>
+        <item name="android:navigationBarColor">@color/brand_cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 
     <style name="Theme.Deadline" parent="Base.Theme.Deadline" />

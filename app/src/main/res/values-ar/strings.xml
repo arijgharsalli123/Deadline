@@ -158,4 +158,6 @@
     <string name="auth_error_password_required">يرجى إدخال كلمة المرور</string>
     <string name="auth_to_login">لديك حساب بالفعل؟ تسجيل الدخول</string>
     <string name="auth_to_register">ليس لديك حساب؟ إنشاء حساب</string>
+    <string name="settings_theme_title">&#x0627;&#x0644;&#x0645;&#x0638;&#x0647;&#x0631;</string>
+    <string name="settings_theme_dark">&#x0627;&#x0644;&#x0648;&#x0636;&#x0639; &#x0627;&#x0644;&#x062F;&#x0627;&#x0643;&#x0646;</string>
 </resources>
