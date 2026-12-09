@@ -19,4 +19,10 @@
         <RadioButton android:id="@+id/settings_language_ar" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/language_ar" />
     </RadioGroup>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_logout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="@string/auth_logout" />
 </LinearLayout>

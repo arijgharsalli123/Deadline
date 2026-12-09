@@ -153,4 +153,9 @@
     <string name="category_travail">العمل والعقود</string>
     <string name="category_abonnement">الاشتراكات</string>
     <string name="category_autre">أخرى</string>
+    <string name="auth_error_email_required">يرجى إدخال البريد الإلكتروني</string>
+    <string name="auth_error_generic">حدث خطأ غير متوقع، يرجى المحاولة مجددًا</string>
+    <string name="auth_error_password_required">يرجى إدخال كلمة المرور</string>
+    <string name="auth_to_login">لديك حساب بالفعل؟ تسجيل الدخول</string>
+    <string name="auth_to_register">ليس لديك حساب؟ إنشاء حساب</string>
 </resources>
