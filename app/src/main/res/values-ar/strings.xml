@@ -160,4 +160,6 @@
     <string name="auth_to_register">ليس لديك حساب؟ إنشاء حساب</string>
     <string name="settings_theme_title">&#x0627;&#x0644;&#x0645;&#x0638;&#x0647;&#x0631;</string>
     <string name="settings_theme_dark">&#x0627;&#x0644;&#x0648;&#x0636;&#x0639; &#x0627;&#x0644;&#x062F;&#x0627;&#x0643;&#x0646;</string>
+    <string name="auth_show_password">&#x0625;&#x0638;&#x0647;&#x0627;&#x0631; &#x0643;&#x0644;&#x0645;&#x0629; &#x0627;&#x0644;&#x0645;&#x0631;&#x0648;&#x0631;</string>
+    <string name="auth_hide_password">&#x0625;&#x062E;&#x0641;&#x0627;&#x0621; &#x0643;&#x0644;&#x0645;&#x0629; &#x0627;&#x0644;&#x0645;&#x0631;&#x0648;&#x0631;</string>
 </resources>

@@ -57,4 +57,6 @@
   <string name="auth_to_login">Déjà un compte ? Se connecter</string>
     <string name="settings_theme_title">Apparence</string>
     <string name="settings_theme_dark">Mode sombre</string>
+    <string name="auth_show_password">Afficher le mot de passe</string>
+    <string name="auth_hide_password">Masquer le mot de passe</string>
 </resources>
