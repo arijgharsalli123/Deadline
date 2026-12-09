@@ -1,24 +1,32 @@
 package com.deadline.app.data.auth;
 
-/**
- * Fournit la source de l'identifiant utilisateur.
- * Par défaut, l'application utilise Firebase.
- */
 public final class UserIdProviderRegistry {
 
-    private static volatile UserIdProvider provider =
-            () -> new AuthRepository().getCurrentUserId();
+    private static volatile UserIdProvider provider;
 
-    private UserIdProviderRegistry() {}
+    private UserIdProviderRegistry() {
+    }
 
     public static UserIdProvider get() {
+        if (provider == null) {
+            synchronized (UserIdProviderRegistry.class) {
+                if (provider == null) {
+                    provider = new FirebaseUserIdProvider();
+                }
+            }
+        }
         return provider;
     }
 
     public static void set(UserIdProvider userIdProvider) {
         if (userIdProvider == null) {
-            throw new IllegalArgumentException("UserIdProvider obligatoire");
+            throw new IllegalArgumentException(
+                    "UserIdProvider ne peut pas être null"
+            );
         }
-        provider = userIdProvider;
+
+        synchronized (UserIdProviderRegistry.class) {
+            provider = userIdProvider;
+        }
     }
 }
