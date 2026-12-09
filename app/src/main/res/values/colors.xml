@@ -2,6 +2,15 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- DeadlineApp brand -->
+    <color name="brand_plum">#292338</color>
+    <color name="brand_terracotta">#C65D52</color>
+    <color name="brand_terracotta_button">#A94A40</color>
+    <color name="brand_salmon">#E9AFA5</color>
+    <color name="brand_cream">#F3EDE7</color>
+
+    <!-- Semantic status colors: preserved -->
     <color name="status_expired">#C62828</color>
     <color name="status_today">#BF360C</color>
     <color name="status_soon">#F9A825</color>

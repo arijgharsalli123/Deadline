@@ -1,7 +1,35 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Deadline" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.Deadline" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/brand_salmon</item>
+        <item name="colorOnPrimary">@color/brand_plum</item>
+        <item name="colorPrimaryContainer">#6E3936</item>
+        <item name="colorOnPrimaryContainer">#FFE5E0</item>
+
+        <item name="colorSecondary">@color/brand_cream</item>
+        <item name="colorOnSecondary">@color/brand_plum</item>
+        <item name="colorSecondaryContainer">#514052</item>
+        <item name="colorOnSecondaryContainer">@color/brand_cream</item>
+
+        <item name="colorTertiary">@color/brand_salmon</item>
+        <item name="colorOnTertiary">@color/brand_plum</item>
+
+        <item name="android:colorBackground">@color/brand_plum</item>
+        <item name="colorOnBackground">@color/brand_cream</item>
+        <item name="colorSurface">@color/brand_plum</item>
+        <item name="colorOnSurface">@color/brand_cream</item>
+        <item name="colorSurfaceVariant">#453747</item>
+        <item name="colorOnSurfaceVariant">#E5D6D2</item>
+        <item name="colorOutline">#B9A7AA</item>
+        <item name="colorError">#FFB4AB</item>
+        <item name="colorOnError">#690005</item>
+
+        <item name="android:colorAccent">@color/brand_salmon</item>
+        <item name="android:statusBarColor">@color/brand_plum</item>
+        <item name="android:navigationBarColor">@color/brand_plum</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
+
+    <style name="Theme.Deadline" parent="Base.Theme.Deadline" />
 </resources>

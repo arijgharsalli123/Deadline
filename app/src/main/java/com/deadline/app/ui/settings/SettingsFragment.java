@@ -13,7 +13,9 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.deadline.app.R;
 import com.deadline.app.data.auth.AuthRepository;
+import com.deadline.app.data.preferences.ThemePreferences;
 import com.deadline.app.domain.Languages;
+import com.google.android.material.materialswitch.MaterialSwitch;
 
 public class SettingsFragment extends Fragment {
 
@@ -69,6 +71,13 @@ public class SettingsFragment extends Fragment {
                 });
             });
         });
+
+        MaterialSwitch themeSwitch = v.findViewById(R.id.settings_theme_switch);
+        themeSwitch.setChecked(ThemePreferences.isDarkMode(requireContext()));
+
+        themeSwitch.setOnCheckedChangeListener((button, enabled) ->
+                ThemePreferences.setDarkMode(requireContext(), enabled)
+        );
 
         View logoutButton = v.findViewById(R.id.button_logout);
         logoutButton.setOnClickListener(view -> {

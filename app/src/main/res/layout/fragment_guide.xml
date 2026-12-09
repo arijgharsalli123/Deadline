@@ -11,7 +11,7 @@
             android:orientation="vertical" android:padding="16dp">
 
             <TextView android:id="@+id/guide_title" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:textSize="22sp" android:textStyle="bold" android:textDirection="locale" />
+                android:textAppearance="?attr/textAppearanceHeadlineSmall" android:textDirection="locale" />
             <TextView android:id="@+id/guide_warning" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="12dp" android:padding="12dp" android:background="@color/status_soon"
                 android:textColor="@color/on_status_soon" android:textStyle="bold" android:visibility="gone" />
@@ -21,35 +21,35 @@
             <LinearLayout android:id="@+id/guide_docs_block" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" android:layout_marginTop="16dp">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="@string/guide_section_docs" android:textStyle="bold" android:textSize="16sp" />
+                    android:text="@string/guide_section_docs" android:textAppearance="?attr/textAppearanceTitleMedium" />
                 <TextView android:id="@+id/guide_docs" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:textDirection="locale" android:layout_marginTop="4dp" />
             </LinearLayout>
             <LinearLayout android:id="@+id/guide_steps_block" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" android:layout_marginTop="16dp">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="@string/guide_section_steps" android:textStyle="bold" android:textSize="16sp" />
+                    android:text="@string/guide_section_steps" android:textAppearance="?attr/textAppearanceTitleMedium" />
                 <TextView android:id="@+id/guide_steps" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:textDirection="locale" android:layout_marginTop="4dp" />
             </LinearLayout>
             <LinearLayout android:id="@+id/guide_where_block" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" android:layout_marginTop="16dp">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="@string/guide_section_where" android:textStyle="bold" android:textSize="16sp" />
+                    android:text="@string/guide_section_where" android:textAppearance="?attr/textAppearanceTitleMedium" />
                 <TextView android:id="@+id/guide_where" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:textDirection="locale" android:layout_marginTop="4dp" />
             </LinearLayout>
             <LinearLayout android:id="@+id/guide_cost_block" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" android:layout_marginTop="16dp">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="@string/guide_section_cost" android:textStyle="bold" android:textSize="16sp" />
+                    android:text="@string/guide_section_cost" android:textAppearance="?attr/textAppearanceTitleMedium" />
                 <TextView android:id="@+id/guide_cost" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:textDirection="locale" android:layout_marginTop="4dp" />
             </LinearLayout>
             <LinearLayout android:id="@+id/guide_duration_block" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" android:layout_marginTop="16dp">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="@string/guide_section_duration" android:textStyle="bold" android:textSize="16sp" />
+                    android:text="@string/guide_section_duration" android:textAppearance="?attr/textAppearanceTitleMedium" />
                 <TextView android:id="@+id/guide_duration" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:textDirection="locale" android:layout_marginTop="4dp" />
             </LinearLayout>
@@ -63,7 +63,7 @@
             <LinearLayout android:id="@+id/slot_checklist" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="vertical">
                 <TextView android:id="@+id/checklist_progress_text" android:layout_width="match_parent"
-                    android:layout_height="wrap_content" android:textStyle="bold" android:textSize="16sp" />
+                    android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceTitleMedium" />
                 <ProgressBar android:id="@+id/checklist_progress_bar" style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" />
                 <LinearLayout android:id="@+id/checklist_steps" android:layout_width="match_parent"
