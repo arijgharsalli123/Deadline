@@ -9,7 +9,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.deadline.app.data.auth.UserIdProviderRegistry;
 import com.deadline.app.data.local.AppDatabase;
 import com.deadline.app.data.repository.ItemRepositoryImpl;
-import com.deadline.app.reminders.NoOpReminderPlanner;
+import com.deadline.app.reminders.WorkManagerReminderPlanner;
 
 public class GuideViewModelFactory implements ViewModelProvider.Factory {
 
@@ -43,7 +43,7 @@ public class GuideViewModelFactory implements ViewModelProvider.Factory {
                             UserIdProviderRegistry.get(),
                             AppDatabase.writeExecutor
                     ),
-                    new NoOpReminderPlanner(),
+                    new WorkManagerReminderPlanner(context),
                     AppDatabase.writeExecutor
             );
         }

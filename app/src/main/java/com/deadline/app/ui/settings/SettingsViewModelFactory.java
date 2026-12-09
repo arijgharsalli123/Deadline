@@ -8,7 +8,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.deadline.app.data.auth.UserIdProviderRegistry;
 import com.deadline.app.data.local.AppDatabase;
-import com.deadline.app.reminders.NoOpReminderPlanner;
+import com.deadline.app.reminders.WorkManagerReminderPlanner;
 
 public class SettingsViewModelFactory implements ViewModelProvider.Factory {
 
@@ -25,7 +25,7 @@ public class SettingsViewModelFactory implements ViewModelProvider.Factory {
         if (modelClass.isAssignableFrom(LanguageViewModel.class)) {
             return (T) new LanguageViewModel(
                     AppDatabase.getInstance(context).settingsDao(),
-                    new NoOpReminderPlanner(),
+                    new WorkManagerReminderPlanner(context),
                     UserIdProviderRegistry.get(),
                     AppDatabase.writeExecutor
             );
