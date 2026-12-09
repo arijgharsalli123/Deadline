@@ -6,6 +6,7 @@ import com.deadline.app.data.local.ExpirationItem;
 public interface ReminderPlanner {
     void schedule(ExpirationItem item);   // ajout ou modification
     void cancel(String itemId);           // suppression
+    default void cancel(String itemId, String userId) { cancel(itemId); }
     void rescheduleAll(String userId);    // redémarrage, changement d'heure
     void onRenewalStarted(String itemId); // « démarche entamée » (RM-14), appelé par US-17
 }

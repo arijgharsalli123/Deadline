@@ -12,9 +12,11 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.deadline.app.R;
+import com.deadline.app.BuildConfig;
 import com.deadline.app.data.auth.AuthRepository;
 import com.deadline.app.data.preferences.ThemePreferences;
 import com.deadline.app.domain.Languages;
+import com.deadline.app.reminders.NotificationHelper;
 import com.google.android.material.materialswitch.MaterialSwitch;
 
 public class SettingsFragment extends Fragment {
@@ -78,6 +80,20 @@ public class SettingsFragment extends Fragment {
         themeSwitch.setOnCheckedChangeListener((button, enabled) ->
                 ThemePreferences.setDarkMode(requireContext(), enabled)
         );
+
+        View reminderTestButton = v.findViewById(R.id.button_test_reminder);
+        reminderTestButton.setVisibility(BuildConfig.DEBUG ? View.VISIBLE : View.GONE);
+        reminderTestButton.setOnClickListener(view -> {
+            boolean shown = new NotificationHelper(requireContext())
+                    .showDebugTestNotification();
+            if (!shown) {
+                Toast.makeText(
+                        requireContext(),
+                        R.string.reminder_debug_unavailable,
+                        Toast.LENGTH_LONG
+                ).show();
+            }
+        });
 
         View logoutButton = v.findViewById(R.id.button_logout);
         logoutButton.setOnClickListener(view -> {

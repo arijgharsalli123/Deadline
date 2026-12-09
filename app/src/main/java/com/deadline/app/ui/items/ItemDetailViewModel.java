@@ -33,13 +33,14 @@ public class ItemDetailViewModel extends ViewModel {
 
     /** A appeler seulement après la confirmation dans la boîte de dialogue. */
     public void delete(String itemId) {
+        String userId = repository.currentUserId();
         deleteState.setValue(DeleteState.DELETING);
         repository.delete(itemId, result -> {
             if (!result.isSuccess()) {
                 deleteState.postValue(DeleteState.ERROR);   // l'élément existe toujours : pas de faux succès
                 return;
             }
-            reminderPlanner.cancel(itemId);                  // rappels annulés
+            reminderPlanner.cancel(itemId, userId);           // rappels annulés
             deleteState.postValue(DeleteState.DELETED);
         });
     }

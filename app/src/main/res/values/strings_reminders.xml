@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_reminders_description">Rappels locaux pour vos dates d’échéance.</string>
+    <string name="reminder_due_today">Échéance aujourd’hui</string>
+    <plurals name="reminder_days_left">
+        <item quantity="one">Échéance dans %d jour</item>
+        <item quantity="other">Échéance dans %d jours</item>
+    </plurals>
+    <string name="reminder_debug_button">Tester le rappel maintenant</string>
+    <string name="reminder_debug_title">Rappel de test</string>
+    <string name="reminder_debug_message">Les notifications de Deadline sont prêtes.</string>
+    <string name="reminder_debug_unavailable">Activez les notifications dans les paramètres Android pour les tester.</string>
+</resources>

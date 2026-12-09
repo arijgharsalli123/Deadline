@@ -6,6 +6,9 @@ plugins {
 
 android {
     namespace = "com.deadline.app"
+    buildFeatures {
+        buildConfig = true
+    }
     compileSdk {
         version = release(36) {
             minorApiLevel = 1

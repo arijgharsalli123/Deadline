@@ -10,8 +10,8 @@ import com.deadline.app.data.auth.UserIdProviderRegistry;
 import com.deadline.app.data.local.AppDatabase;
 import com.deadline.app.data.repository.ItemRepository;
 import com.deadline.app.data.repository.ItemRepositoryImpl;
-import com.deadline.app.reminders.NoOpReminderPlanner;
 import com.deadline.app.reminders.ReminderPlanner;
+import com.deadline.app.reminders.WorkManagerReminderPlanner;
 
 /** Fabrique des ViewModel des écrans d'éléments (US-07, US-09). */
 public class ItemViewModelFactory implements ViewModelProvider.Factory {
@@ -24,7 +24,7 @@ public class ItemViewModelFactory implements ViewModelProvider.Factory {
                 AppDatabase.getInstance(context).itemDao(),
                 UserIdProviderRegistry.get(),
                 AppDatabase.writeExecutor);
-        this.reminderPlanner = new NoOpReminderPlanner();
+        this.reminderPlanner = new WorkManagerReminderPlanner(context);
     }
 
     @NonNull

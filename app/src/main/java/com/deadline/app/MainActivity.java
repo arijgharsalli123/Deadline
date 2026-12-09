@@ -1,5 +1,6 @@
 package com.deadline.app;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
@@ -17,8 +18,11 @@ import androidx.navigation.ui.NavigationUI;
 import com.deadline.app.data.auth.FirebaseUserIdProvider;
 import com.deadline.app.data.auth.UserIdProviderRegistry;
 import com.deadline.app.data.preferences.ThemePreferences;
+import com.deadline.app.reminders.NotificationHelper;
+import com.deadline.app.reminders.WorkManagerReminderPlanner;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -114,6 +118,46 @@ public class MainActivity extends AppCompatActivity {
                                         : View.GONE
                         )
         );
+
+        handleReminderIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleReminderIntent(intent);
+    }
+
+    private void handleReminderIntent(Intent intent) {
+        if (intent == null || navController == null) {
+            return;
+        }
+        String itemId = intent.getStringExtra(NotificationHelper.EXTRA_ITEM_ID);
+        String reminderUserId = intent.getStringExtra(NotificationHelper.EXTRA_USER_ID);
+        intent.removeExtra(NotificationHelper.EXTRA_ITEM_ID);
+        intent.removeExtra(NotificationHelper.EXTRA_USER_ID);
+
+        if (itemId == null || reminderUserId == null) {
+            return;
+        }
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || !reminderUserId.equals(user.getUid())) {
+            return;
+        }
+
+        NavDestination destination = navController.getCurrentDestination();
+        if (destination != null && destination.getId() == R.id.itemDetailFragment) {
+            androidx.navigation.NavBackStackEntry entry =
+                    navController.getCurrentBackStackEntry();
+            Bundle currentArguments = entry == null ? null : entry.getArguments();
+            if (currentArguments != null && itemId.equals(currentArguments.getString("itemId"))) {
+                return;
+            }
+        }
+        Bundle arguments = new Bundle();
+        arguments.putString("itemId", itemId);
+        navController.navigate(R.id.itemDetailFragment, arguments);
     }
 
     @Override
@@ -122,6 +166,10 @@ public class MainActivity extends AppCompatActivity {
 
         if (userIdProvider != null) {
             userIdProvider.startListening();
+            String userId = userIdProvider.getCurrentUserId();
+            if (userId != null && !userId.trim().isEmpty()) {
+                new WorkManagerReminderPlanner(getApplicationContext()).rescheduleAll(userId);
+            }
         }
 
         if (navController == null) return;
