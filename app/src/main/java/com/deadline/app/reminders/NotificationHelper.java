@@ -28,6 +28,7 @@ public final class NotificationHelper {
     public static final String CHANNEL_ID = "deadline_reminders";
     public static final String EXTRA_ITEM_ID = "com.deadline.app.extra.REMINDER_ITEM_ID";
     public static final String EXTRA_USER_ID = "com.deadline.app.extra.REMINDER_USER_ID";
+    public static final String EXTRA_REMINDER_TYPE = "com.deadline.app.extra.REMINDER_TYPE";
 
     private static final String TAG_PREFIX = "deadline-reminder:";
 
@@ -56,6 +57,10 @@ public final class NotificationHelper {
     }
 
     public boolean showReminder(ExpirationItem item, int daysLeft) {
+        return showReminder(item, daysLeft, ReminderType.MAIN);
+    }
+
+    public boolean showReminder(ExpirationItem item, int daysLeft, ReminderType type) {
         if (!canPost(appContext)) {
             return false;
         }
@@ -63,11 +68,12 @@ public final class NotificationHelper {
             throw new IllegalArgumentException("Un rappel doit appartenir à un utilisateur");
         }
 
-        int notificationId = notificationId(item.id, ReminderType.MAIN);
+        int notificationId = notificationId(item.id, type);
         String notificationTag = notificationTag(item.userId, item.id);
         Intent intent = new Intent(appContext, MainActivity.class)
                 .putExtra(EXTRA_ITEM_ID, item.id)
                 .putExtra(EXTRA_USER_ID, item.userId)
+                .putExtra(EXTRA_REMINDER_TYPE, type.name())
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 appContext,
@@ -76,13 +82,28 @@ public final class NotificationHelper {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        String message = daysLeft == 0
-                ? appContext.getString(R.string.reminder_due_today)
-                : appContext.getResources().getQuantityString(
-                        R.plurals.reminder_days_left,
-                        daysLeft,
-                        daysLeft
-                );
+        String message;
+        switch (type) {
+            case START:
+                message = appContext.getString(R.string.reminder_start, item.title);
+                break;
+            case DAY_BEFORE:
+                message = appContext.getString(R.string.reminder_day_before, item.title);
+                break;
+            case DAY_OF:
+                message = appContext.getString(R.string.reminder_day_of, item.title);
+                break;
+            case MAIN:
+            default:
+                message = daysLeft == 0
+                        ? appContext.getString(R.string.reminder_due_today)
+                        : appContext.getResources().getQuantityString(
+                                R.plurals.reminder_days_left,
+                                daysLeft,
+                                daysLeft
+                        );
+                break;
+        }
         Notification notification = new NotificationCompat.Builder(appContext, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_launcher_foreground)
                 .setContentTitle(item.title)

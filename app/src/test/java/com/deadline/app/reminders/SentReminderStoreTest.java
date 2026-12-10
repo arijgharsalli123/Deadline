@@ -62,6 +62,16 @@ public class SentReminderStoreTest {
     }
 
     @Test
+    public void non_planning_update_does_not_reemit_sent_reminder() {
+        LocalDate date = LocalDate.of(2027, 4, 3);
+        assertTrue(store.claim(userA, "item-title-notes", ReminderType.MAIN, date));
+
+        // A title or notes edit must not call clearItem(); preserving the mark
+        // keeps a second claim from succeeding.
+        assertFalse(store.claim(userA, "item-title-notes", ReminderType.MAIN, date));
+    }
+
+    @Test
     public void deleting_an_item_clears_its_marks_without_clearing_other_items() {
         LocalDate date = LocalDate.of(2027, 4, 3);
         store.claim(userA, "item-1", ReminderType.MAIN, date);

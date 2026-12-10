@@ -30,6 +30,35 @@ import java.util.Set;
 
 public class MainActivity extends AppCompatActivity {
 
+    enum ReminderNavigationAction {
+        NONE,
+        DETAIL,
+        DETAIL_THEN_GUIDE,
+        GUIDE
+    }
+
+    static ReminderNavigationAction reminderNavigationAction(
+            String reminderType,
+            boolean itemDetailDisplayed,
+            boolean sameItemDetail,
+            boolean guideDisplayed,
+            boolean sameItemGuide
+    ) {
+        boolean start = "START".equals(reminderType);
+        if (start && guideDisplayed && sameItemGuide) {
+            return ReminderNavigationAction.NONE;
+        }
+        if (start && itemDetailDisplayed && sameItemDetail) {
+            return ReminderNavigationAction.GUIDE;
+        }
+        if (itemDetailDisplayed && sameItemDetail) {
+            return ReminderNavigationAction.NONE;
+        }
+        return start
+                ? ReminderNavigationAction.DETAIL_THEN_GUIDE
+                : ReminderNavigationAction.DETAIL;
+    }
+
     private static final Set<Integer> TOP_LEVEL = new HashSet<>(Arrays.asList(
             R.id.dashboardFragment,
             R.id.itemListFragment,
@@ -135,8 +164,10 @@ public class MainActivity extends AppCompatActivity {
         }
         String itemId = intent.getStringExtra(NotificationHelper.EXTRA_ITEM_ID);
         String reminderUserId = intent.getStringExtra(NotificationHelper.EXTRA_USER_ID);
+        String reminderType = intent.getStringExtra(NotificationHelper.EXTRA_REMINDER_TYPE);
         intent.removeExtra(NotificationHelper.EXTRA_ITEM_ID);
         intent.removeExtra(NotificationHelper.EXTRA_USER_ID);
+        intent.removeExtra(NotificationHelper.EXTRA_REMINDER_TYPE);
 
         if (itemId == null || reminderUserId == null) {
             return;
@@ -147,16 +178,42 @@ public class MainActivity extends AppCompatActivity {
         }
 
         NavDestination destination = navController.getCurrentDestination();
-        if (destination != null && destination.getId() == R.id.itemDetailFragment) {
-            androidx.navigation.NavBackStackEntry entry =
-                    navController.getCurrentBackStackEntry();
-            Bundle currentArguments = entry == null ? null : entry.getArguments();
-            if (currentArguments != null && itemId.equals(currentArguments.getString("itemId"))) {
-                return;
-            }
+        String currentItemId = null;
+        boolean itemDetailDisplayed = destination != null
+                && destination.getId() == R.id.itemDetailFragment;
+        boolean guideDisplayed = destination != null
+                && destination.getId() == R.id.guideFragment;
+        androidx.navigation.NavBackStackEntry entry =
+                navController.getCurrentBackStackEntry();
+        Bundle currentArguments = entry == null ? null : entry.getArguments();
+        if (currentArguments != null) {
+            currentItemId = currentArguments.getString("itemId");
+        }
+        boolean sameItemDetail = itemDetailDisplayed
+                && itemId.equals(currentItemId);
+        boolean sameItemGuide = guideDisplayed
+                && itemId.equals(currentItemId);
+        ReminderNavigationAction action = reminderNavigationAction(
+                reminderType,
+                itemDetailDisplayed,
+                sameItemDetail,
+                guideDisplayed,
+                sameItemGuide
+        );
+        if (action == ReminderNavigationAction.NONE) {
+            return;
+        }
+        if (action == ReminderNavigationAction.GUIDE) {
+            Bundle guideArguments = new Bundle();
+            guideArguments.putString("itemId", itemId);
+            navController.navigate(R.id.guideFragment, guideArguments);
+            return;
         }
         Bundle arguments = new Bundle();
         arguments.putString("itemId", itemId);
+        if ("START".equals(reminderType)) {
+            arguments.putBoolean("openGuide", true);
+        }
         navController.navigate(R.id.itemDetailFragment, arguments);
     }
 

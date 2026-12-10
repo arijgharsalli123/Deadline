@@ -2,6 +2,9 @@
 <resources>
     <string name="channel_reminders_description">Rappels locaux pour vos dates d’échéance.</string>
     <string name="reminder_due_today">Échéance aujourd’hui</string>
+    <string name="reminder_start">Il est temps de commencer le renouvellement de %1$s.</string>
+    <string name="reminder_day_before">L’expiration de %1$s est prévue demain.</string>
+    <string name="reminder_day_of">L’expiration de %1$s est aujourd’hui.</string>
     <plurals name="reminder_days_left">
         <item quantity="one">Échéance dans %d jour</item>
         <item quantity="other">Échéance dans %d jours</item>

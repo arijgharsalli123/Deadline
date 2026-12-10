@@ -271,8 +271,28 @@ public class Us25LogicTest {
         vm.saveEdit(i, ItemType.DOCUMENT, "Assurance", CAT, nd.toString(), 7, null);
         settle();
         assertEquals(SaveState.Kind.SUCCESS, vm.state().getValue().kind);
-        assertTrue(planner.calls.contains("schedule:" + i.id));
+        assertTrue(planner.calls.contains("schedule:" + i.id + ":reset=true"));
         assertEquals(nd, planner.lastScheduled.expirationDate);
+    }
+
+    @Test public void title_change_preserves_reminder_reset_policy() throws Exception {
+        ExpirationItem i = insert("u1", "Ancien titre", 50);
+        ItemFormViewModel vm = new ItemFormViewModel(repo, planner);
+        vm.saveEdit(i, ItemType.DOCUMENT, "Nouveau titre", CAT,
+                i.expirationDate.toString(), 7, i.notes);
+        settle();
+        assertTrue(planner.calls.contains("schedule:" + i.id + ":reset=false"));
+        assertEquals("Nouveau titre", planner.lastScheduled.title);
+    }
+
+    @Test public void notes_change_preserves_reminder_reset_policy() throws Exception {
+        ExpirationItem i = insert("u1", "Assurance", 50);
+        ItemFormViewModel vm = new ItemFormViewModel(repo, planner);
+        vm.saveEdit(i, ItemType.DOCUMENT, "Assurance", CAT,
+                i.expirationDate.toString(), 7, "nouvelles notes");
+        settle();
+        assertTrue(planner.calls.contains("schedule:" + i.id + ":reset=false"));
+        assertEquals("nouvelles notes", planner.lastScheduled.notes);
     }
 
     @Test public void k15_suppression_annule_les_rappels() throws Exception {
