@@ -97,56 +97,45 @@ public class ReminderWorker extends Worker {
                 continue;
             }
 
-            Instant reminderAt;
-            try {
-                reminderAt = ReminderDateCalculator.reminderInstant(
-                        item.expirationDate,
-                        item.reminderDays,
-                        reminderTime,
-                        zoneId
-                );
-            } catch (DateTimeException | IllegalArgumentException e) {
-                Log.e(TAG, "Date de rappel invalide pour l'élément " + item.id, e);
-                continue;
-            }
-            if (!ReminderDateCalculator.isDue(reminderAt, now)) {
-                continue;
-            }
-
             ExpirationItem currentItem = database.itemDao().getByIdSync(userId, item.id);
             if (currentItem == null
                     || currentItem.expirationDate == null
                     || !userId.equals(currentItem.userId)
-                    || currentItem.reminderDays != item.reminderDays
-                    || !currentItem.expirationDate.equals(item.expirationDate)
                     || ReminderDateCalculator.isExpired(currentItem.expirationDate, today)) {
                 continue;
             }
 
-            Instant currentReminderAt;
-            try {
-                currentReminderAt = ReminderDateCalculator.reminderInstant(
-                        currentItem.expirationDate,
-                        currentItem.reminderDays,
-                        reminderTime,
-                        zoneId
-                );
-            } catch (DateTimeException | IllegalArgumentException e) {
-                Log.e(TAG, "Date de rappel invalide pour l'élément " + currentItem.id, e);
-                continue;
+            java.util.Map<ReminderType, LocalDate> planned =
+                    ReminderDateCalculator.plannedReminderDates(currentItem, today);
+            ReminderType selectedType = null;
+            LocalDate selectedDate = null;
+            for (java.util.Map.Entry<ReminderType, LocalDate> entry : planned.entrySet()) {
+                ReminderType type = entry.getKey();
+                LocalDate date = entry.getValue();
+                try {
+                    Instant reminderAt = ReminderDateCalculator.reminderInstant(
+                            date,
+                            0,
+                            reminderTime,
+                            zoneId
+                    );
+                    if (!ReminderDateCalculator.isDue(reminderAt, now)
+                            || sentReminderStore.wasSent(userId, currentItem.id, type, date)
+                            || sentReminderStore.wasIgnored(userId, currentItem.id, type, date)) {
+                        continue;
+                    }
+                    if (selectedDate == null
+                            || date.isAfter(selectedDate)
+                            || (date.equals(selectedDate)
+                            && reminderPriority(type) > reminderPriority(selectedType))) {
+                        selectedType = type;
+                        selectedDate = date;
+                    }
+                } catch (DateTimeException | IllegalArgumentException e) {
+                    Log.e(TAG, "Date de rappel invalide pour l'élément " + currentItem.id, e);
+                }
             }
-            if (!ReminderDateCalculator.isDue(currentReminderAt, now)) {
-                continue;
-            }
-
-            LocalDate reminderDate = currentReminderAt.atZone(zoneId).toLocalDate();
-            sentReminderStore.updateReminderDate(
-                    userId,
-                    currentItem.id,
-                    ReminderType.MAIN,
-                    reminderDate
-            );
-            if (sentReminderStore.wasSent(userId, currentItem.id, ReminderType.MAIN, reminderDate)) {
+            if (selectedType == null || selectedDate == null) {
                 continue;
             }
             boolean notificationsAllowed = NotificationHelper.canPost(context);
@@ -166,18 +155,18 @@ public class ReminderWorker extends Worker {
             if (!sentReminderStore.claim(
                     userId,
                     currentItem.id,
-                    ReminderType.MAIN,
-                    reminderDate
+                    selectedType,
+                    selectedDate
             )) {
                 continue;
             }
             try {
-                if (!notificationHelper.showReminder(currentItem, (int) daysLeft)) {
+                if (!notificationHelper.showReminder(currentItem, (int) daysLeft, selectedType)) {
                     sentReminderStore.release(
                             userId,
                             currentItem.id,
-                            ReminderType.MAIN,
-                            reminderDate
+                            selectedType,
+                            selectedDate
                     );
                     Log.w(TAG, "Notification ignorée : les notifications ne sont pas autorisées");
                     continue;
@@ -186,8 +175,8 @@ public class ReminderWorker extends Worker {
                 sentReminderStore.release(
                         userId,
                         currentItem.id,
-                        ReminderType.MAIN,
-                        reminderDate
+                        selectedType,
+                        selectedDate
                 );
                 Log.e(TAG, "Android a refusé la publication de la notification", e);
                 continue;
@@ -195,8 +184,8 @@ public class ReminderWorker extends Worker {
                 sentReminderStore.release(
                         userId,
                         currentItem.id,
-                        ReminderType.MAIN,
-                        reminderDate
+                        selectedType,
+                        selectedDate
                 );
                 throw e;
             }
@@ -208,14 +197,15 @@ public class ReminderWorker extends Worker {
                     || !currentItem.expirationDate.equals(itemAfterNotification.expirationDate)
                     || currentItem.reminderDays != itemAfterNotification.reminderDays
                     || !currentItem.title.equals(itemAfterNotification.title)
+                    || currentItem.renewalStarted != itemAfterNotification.renewalStarted
                     || !userId.equals(authRepository.getCurrentUserId())
                     || generation != workState.generation(userId)) {
-                notificationHelper.cancelReminder(userId, currentItem.id, ReminderType.MAIN);
+                notificationHelper.cancelReminder(userId, currentItem.id, selectedType);
                 sentReminderStore.release(
                         userId,
                         currentItem.id,
-                        ReminderType.MAIN,
-                        reminderDate
+                        selectedType,
+                        selectedDate
                 );
                 if (!userId.equals(authRepository.getCurrentUserId())
                         || generation != workState.generation(userId)) {
@@ -226,5 +216,23 @@ public class ReminderWorker extends Worker {
 
         new WorkManagerReminderPlanner(context).scheduleNext(userId, generation);
         return Result.success();
+    }
+
+    private static int reminderPriority(ReminderType type) {
+        if (type == null) {
+            return -1;
+        }
+        switch (type) {
+            case DAY_OF:
+                return 4;
+            case DAY_BEFORE:
+                return 3;
+            case MAIN:
+                return 2;
+            case START:
+                return 1;
+            default:
+                return 0;
+        }
     }
 }

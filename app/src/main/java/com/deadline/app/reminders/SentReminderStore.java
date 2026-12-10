@@ -57,6 +57,26 @@ public final class SentReminderStore {
         edit(preferences(userId).edit().remove(sentKey(itemId, type, reminderDate.toString())));
     }
 
+    public void markIgnored(
+            String userId,
+            String itemId,
+            ReminderType type,
+            LocalDate reminderDate
+    ) {
+        edit(preferences(userId).edit().putBoolean(
+                ignoredKey(itemId, type, reminderDate.toString()), true));
+    }
+
+    public boolean wasIgnored(
+            String userId,
+            String itemId,
+            ReminderType type,
+            LocalDate reminderDate
+    ) {
+        return preferences(userId).contains(
+                ignoredKey(itemId, type, reminderDate.toString()));
+    }
+
     public void updateReminderDate(
             String userId,
             String itemId,
@@ -100,6 +120,7 @@ public final class SentReminderStore {
         for (Map.Entry<String, ?> entry : preferences.getAll().entrySet()) {
             String key = entry.getKey();
             if ((key.startsWith("sent|") && key.contains(itemPrefix))
+                    || (key.startsWith("ignored|") && key.contains(itemPrefix))
                     || (key.startsWith("reference|")
                     && key.endsWith("|" + encode(itemId)))) {
                 editor.remove(key);
@@ -124,6 +145,10 @@ public final class SentReminderStore {
 
     private static String referenceKey(String itemId, ReminderType type) {
         return "reference|" + type.name() + "|" + encode(itemId);
+    }
+
+    private static String ignoredKey(String itemId, ReminderType type, String reminderDate) {
+        return "ignored|" + type.name() + "|" + encode(itemId) + "|" + reminderDate;
     }
 
     private static String encode(String value) {

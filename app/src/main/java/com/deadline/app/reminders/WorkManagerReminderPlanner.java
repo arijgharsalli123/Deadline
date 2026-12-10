@@ -20,6 +20,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 
@@ -43,6 +44,11 @@ public class WorkManagerReminderPlanner implements ReminderPlanner {
 
     @Override
     public void schedule(ExpirationItem item) {
+        schedule(item, true);
+    }
+
+    @Override
+    public void schedule(ExpirationItem item, boolean resetReminderProgramming) {
         if (item == null || item.id == null || item.userId == null
                 || item.userId.trim().isEmpty() || item.expirationDate == null) {
             Log.e(TAG, "Un rappel ne peut pas être planifié sans élément, date et utilisateur");
@@ -53,21 +59,31 @@ public class WorkManagerReminderPlanner implements ReminderPlanner {
             return;
         }
 
-        try {
-            LocalDate reminderDate = ReminderDateCalculator.reminderDateTime(
-                    item.expirationDate,
-                    item.reminderDays,
-                    ReminderDateCalculator.DEFAULT_REMINDER_TIME
-            ).toLocalDate();
-            sentReminderStore.updateReminderDate(
-                    item.userId,
-                    item.id,
-                    ReminderType.MAIN,
-                    reminderDate
-            );
-        } catch (DateTimeException | IllegalArgumentException e) {
-            Log.e(TAG, "Date de rappel invalide pour l'élément " + item.id, e);
+        if (!resetReminderProgramming) {
+            Log.i(TAG, "Modification sans impact sur les rappels : marques conservées");
             return;
+        }
+
+        sentReminderStore.clearItem(item.userId, item.id);
+        NotificationHelper notificationHelper = new NotificationHelper(appContext);
+        for (ReminderType type : ReminderType.values()) {
+            notificationHelper.cancelReminder(item.userId, item.id, type);
+        }
+        LocalDate today = LocalDate.now(ZoneId.systemDefault());
+        for (ReminderType type : ReminderType.values()) {
+            try {
+                LocalDate date = ReminderDateCalculator.reminderDate(item, type);
+                if (date == null) {
+                    continue;
+                }
+                if (date.isBefore(today)) {
+                    sentReminderStore.markIgnored(item.userId, item.id, type, date);
+                } else {
+                    sentReminderStore.updateReminderDate(item.userId, item.id, type, date);
+                }
+            } catch (DateTimeException | IllegalArgumentException e) {
+                Log.e(TAG, "Date de rappel invalide pour l'élément " + item.id + " / " + type, e);
+            }
         }
         rescheduleAll(item.userId);
     }
@@ -84,8 +100,10 @@ public class WorkManagerReminderPlanner implements ReminderPlanner {
             return;
         }
         sentReminderStore.clearItem(userId, itemId);
-        new NotificationHelper(appContext)
-                .cancelReminder(userId, itemId, ReminderType.MAIN);
+        NotificationHelper notificationHelper = new NotificationHelper(appContext);
+        for (ReminderType type : ReminderType.values()) {
+            notificationHelper.cancelReminder(userId, itemId, type);
+        }
         rescheduleAll(userId);
     }
 
@@ -121,7 +139,33 @@ public class WorkManagerReminderPlanner implements ReminderPlanner {
 
     @Override
     public void onRenewalStarted(String itemId) {
-        // US-15 owns the reminder behavior for a started renewal.
+        if (itemId == null) {
+            return;
+        }
+        String userId = currentUserId();
+        if (userId == null) {
+            return;
+        }
+        ExpirationItem item = database.itemDao().getByIdSync(userId, itemId);
+        if (item == null || !item.renewalStarted) {
+            return;
+        }
+        NotificationHelper notificationHelper = new NotificationHelper(appContext);
+        notificationHelper.cancelReminder(userId, itemId, ReminderType.START);
+        notificationHelper.cancelReminder(userId, itemId, ReminderType.MAIN);
+        for (ReminderType type : new ReminderType[]{
+                ReminderType.START, ReminderType.MAIN
+        }) {
+            LocalDate date = null;
+            try {
+                date = ReminderDateCalculator.reminderDate(item, type);
+            } catch (IllegalArgumentException ignored) {
+            }
+            if (date != null) {
+                sentReminderStore.clearReminder(userId, itemId, type, date);
+            }
+        }
+        rescheduleAll(userId);
     }
 
     public void cancelUser(String userId) {
@@ -164,51 +208,53 @@ public class WorkManagerReminderPlanner implements ReminderPlanner {
 
         for (ExpirationItem item : items) {
             if (item.id == null || item.expirationDate == null
-                    || !userId.equals(item.userId)
-                    || item.expirationDate.isBefore(today)) {
+                    || !userId.equals(item.userId)) {
                 continue;
             }
 
-            Instant reminderAt;
-            try {
-                reminderAt = ReminderDateCalculator.reminderInstant(
-                        item.expirationDate,
-                        item.reminderDays,
-                        reminderTime,
-                        zoneId
-                );
-            } catch (DateTimeException | IllegalArgumentException e) {
-                Log.e(TAG, "Date de rappel invalide pour l'élément " + item.id, e);
-                continue;
+            for (ReminderType type : ReminderType.values()) {
+                try {
+                    LocalDate date = ReminderDateCalculator.reminderDate(item, type);
+                    if (date == null) {
+                        continue;
+                    }
+                    if (date.isBefore(today)) {
+                        sentReminderStore.markIgnored(userId, item.id, type, date);
+                    } else {
+                        sentReminderStore.updateReminderDate(userId, item.id, type, date);
+                    }
+                } catch (DateTimeException | IllegalArgumentException e) {
+                    Log.e(TAG, "Date de rappel invalide pour l'élément " + item.id + " / " + type, e);
+                }
             }
 
-            LocalDate reminderDate = reminderAt.atZone(zoneId).toLocalDate();
-            sentReminderStore.updateReminderDate(
-                    userId,
-                    item.id,
-                    ReminderType.MAIN,
-                    reminderDate
-            );
-            if (sentReminderStore.wasSent(
-                    userId,
-                    item.id,
-                    ReminderType.MAIN,
-                    reminderDate
-            )) {
-                continue;
-            }
-
-            Instant runAt = reminderAt;
-            if (!reminderAt.isAfter(now)) {
-                if (!catchUpMissed) {
+            Map<ReminderType, LocalDate> planned =
+                    ReminderDateCalculator.plannedReminderDates(item, today);
+            for (Map.Entry<ReminderType, LocalDate> entry : planned.entrySet()) {
+                ReminderType type = entry.getKey();
+                LocalDate reminderDate = entry.getValue();
+                if (sentReminderStore.wasSent(userId, item.id, type, reminderDate)
+                        || sentReminderStore.wasIgnored(userId, item.id, type, reminderDate)) {
                     continue;
                 }
-                runAt = now;
-            }
-            if (nextRun == null || runAt.isBefore(nextRun)) {
-                nextItem = item;
-                nextRun = runAt;
-                nextReminderAt = reminderAt;
+                Instant reminderAt;
+                try {
+                    reminderAt = ReminderDateCalculator.reminderInstant(
+                            reminderDate,
+                            0,
+                            reminderTime,
+                            zoneId
+                    );
+                } catch (DateTimeException | IllegalArgumentException e) {
+                    Log.e(TAG, "Date de rappel invalide pour l'élément " + item.id, e);
+                    continue;
+                }
+                Instant runAt = reminderAt.isAfter(now) ? reminderAt : now;
+                if (nextRun == null || runAt.isBefore(nextRun)) {
+                    nextItem = item;
+                    nextRun = runAt;
+                    nextReminderAt = reminderAt;
+                }
             }
         }
 

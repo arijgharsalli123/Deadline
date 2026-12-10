@@ -33,6 +33,12 @@ public class ItemDetailFragment extends Fragment {
                 .get(ItemDetailViewModel.class);
         itemId = requireArguments().getString("itemId");
 
+        if (requireArguments().getBoolean("openGuide", false)) {
+            Bundle ga = new Bundle();
+            ga.putString("itemId", itemId);
+            v.post(() -> NavHostFragment.findNavController(this).navigate(R.id.guideFragment, ga));
+        }
+
         v.findViewById(R.id.guide_button).setOnClickListener(x -> {
             Bundle ga = new Bundle();
             ga.putString("itemId", itemId);

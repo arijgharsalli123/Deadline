@@ -50,6 +50,9 @@
     <string name="channel_reminders_name">تذكيرات الآجال</string>
     <string name="channel_reminders_description">تذكيرات محلية بمواعيد استحقاقك.</string>
     <string name="reminder_due_today">موعد الاستحقاق اليوم</string>
+    <string name="reminder_start">حان وقت بدء تجديد %1$s.</string>
+    <string name="reminder_day_before">ينتهي أجل %1$s غدًا.</string>
+    <string name="reminder_day_of">ينتهي أجل %1$s اليوم.</string>
     <plurals name="reminder_days_left">
         <item quantity="zero">يستحق خلال %d يوم</item>
         <item quantity="one">يستحق خلال يوم واحد</item>

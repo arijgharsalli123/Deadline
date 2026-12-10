@@ -10,6 +10,7 @@ import com.deadline.app.data.repository.ItemRepository;
 import com.deadline.app.domain.ItemEditor;
 import com.deadline.app.domain.ItemType;
 import com.deadline.app.domain.ItemValidator;
+import com.deadline.app.domain.ReminderDateCalculator;
 import com.deadline.app.reminders.ReminderPlanner;
 
 import java.time.Instant;
@@ -105,7 +106,10 @@ public class ItemFormViewModel extends ViewModel {
                 state.postValue(SaveState.storageError());   // aucun faux succès
                 return;
             }
-            reminderPlanner.schedule(result.getData());
+            reminderPlanner.schedule(
+                    result.getData(),
+                    ReminderDateCalculator.requiresReminderReprogramming(original, result.getData())
+            );
             state.postValue(SaveState.success(v));
         });
     }

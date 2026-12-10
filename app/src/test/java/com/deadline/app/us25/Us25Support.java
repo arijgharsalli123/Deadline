@@ -22,6 +22,10 @@ final class Us25Support {
         final List<String> calls = new ArrayList<>();
         ExpirationItem lastScheduled;
         @Override public void schedule(ExpirationItem item) { calls.add("schedule:" + item.id); lastScheduled = item; }
+        @Override public void schedule(ExpirationItem item, boolean resetReminderProgramming) {
+            calls.add("schedule:" + item.id + ":reset=" + resetReminderProgramming);
+            lastScheduled = item;
+        }
         @Override public void cancel(String itemId) { calls.add("cancel:" + itemId); }
         @Override public void rescheduleAll(String userId) { calls.add("rescheduleAll:" + userId); }
         @Override public void onRenewalStarted(String itemId) { calls.add("onRenewalStarted:" + itemId); }
